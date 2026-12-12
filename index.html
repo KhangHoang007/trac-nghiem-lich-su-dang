@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Trắc nghiệm Lịch sử Đảng</title>
+<style>
+:root{
+  --bg:#f4f1fb; --card:#ffffff; --text:#1d1830; --muted:#6b6486; --border:#e3ddf2;
+  --purple:#6c3fd4; --purple2:#8b5cf6; --green:#1faa59; --green-bg:#e2f7ea;
+  --red:#e23b3b; --red-bg:#fdeaea; --shadow:0 6px 24px rgba(80,50,160,.12);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#14101f;--card:#211a33;--text:#f2eefc;--muted:#a79fc4;--border:#372c52;
+  --green-bg:#123524;--red-bg:#3d1717;--shadow:0 6px 24px rgba(0,0,0,.45);}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 48px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px 14px}
+h1{font-size:22px;margin:0;line-height:1.25}
+.sub{color:var(--muted);font-size:14px;margin-top:2px}
+.iconbtn{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:12px;padding:9px 13px;font-size:15px;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
+.setbtn{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:10px;cursor:pointer;color:var(--text);box-shadow:var(--shadow)}
+.setbtn:active{transform:scale(.99)}
+.setbtn .t{font-size:17px;font-weight:700}
+.setbtn .d{color:var(--muted);font-size:14px;margin-top:3px}
+.setbtn .best{color:var(--purple2);font-size:13px;font-weight:600;margin-top:4px}
+.setbtn:disabled{opacity:.45;cursor:default}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}}
+.bigbtn{display:block;width:100%;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:700;cursor:pointer;background:var(--purple);color:#fff}
+.bigbtn.secondary{background:var(--card);color:var(--text);border:1px solid var(--border)}
+.bigbtn:active{transform:scale(.99)}
+.progress{height:10px;background:var(--border);border-radius:99px;overflow:hidden;margin:10px 0}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--purple),var(--purple2));border-radius:99px;transition:width .35s}
+.meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px;gap:8px;flex-wrap:wrap}
+.pill{background:var(--card);border:1px solid var(--border);border-radius:99px;padding:4px 11px;font-weight:600;color:var(--text)}
+.qtext{font-size:19px;font-weight:700;line-height:1.45;margin:8px 0 16px}
+.ans{display:block;width:100%;text-align:left;border:2px solid var(--border);background:var(--card);color:var(--text);
+  border-radius:14px;padding:15px 15px 15px 52px;margin-bottom:10px;font-size:16px;line-height:1.4;cursor:pointer;position:relative}
+.ans .letter{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:14px}
+.ans:nth-child(1) .letter{background:#e23b3b}.ans:nth-child(2) .letter{background:#2f6fed}
+.ans:nth-child(3) .letter{background:#e8a13a}.ans:nth-child(4) .letter{background:#1faa59}
+.ans:disabled{cursor:default;opacity:.92}
+.ans.correct{border-color:var(--green);background:var(--green-bg);font-weight:700}
+.ans.wrong{border-color:var(--red);background:var(--red-bg)}
+.ans.dim{opacity:.55}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.025)}100%{transform:scale(1)}}
+.shake{animation:shake .35s}.pop{animation:pop .35s}
+.feedback{border-radius:14px;padding:14px 16px;font-size:16px;font-weight:700;margin:12px 0;display:none;line-height:1.45}
+.feedback.ok{display:block;background:var(--green-bg);color:var(--green)}
+.feedback.bad{display:block;background:var(--red-bg);color:var(--red)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.navrow{display:flex;gap:10px;align-items:center;margin-top:12px}
+.navrow .bigbtn{flex:1}
+input.jump{width:76px;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:16px;text-align:center}
+.numgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:7px;margin-top:12px}
+.numgrid button{padding:10px 0;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:14px;cursor:pointer}
+.numgrid button.cur{background:var(--purple);color:#fff;font-weight:800;border-color:var(--purple)}
+.switch{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600;cursor:pointer}
+.switch input{width:20px;height:20px;accent-color:var(--purple)}
+.review-item{border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px;background:var(--card)}
+.review-item .rq{font-weight:700;line-height:1.45;margin-bottom:8px}
+.review-item .ra{font-size:15px;line-height:1.5}
+.tag{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:800;margin-bottom:8px}
+.tag.ok{background:var(--green-bg);color:var(--green)}.tag.bad{background:var(--red-bg);color:var(--red)}
+.filters{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.filters button{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:99px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer}
+.filters button.on{background:var(--purple);color:#fff;border-color:var(--purple)}
+.hist-item{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer;color:var(--text)}
+.dh-card{border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px;background:var(--card)}
+.dh-card .dh-head{font-weight:800;font-size:16px}
+.dh-card .dh-time{color:var(--purple2);font-weight:700;font-size:14px;margin:2px 0 8px}
+.dh-card .dh-body{white-space:pre-line;line-height:1.55;font-size:15px}
+.score-big{font-size:44px;font-weight:900;text-align:center;margin:6px 0}
+.center{text-align:center}
+.muted{color:var(--muted);font-size:14px;line-height:1.5}
+.danger{background:none;border:none;color:var(--red);font-size:14px;font-weight:600;cursor:pointer;padding:8px}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Trắc nghiệm Lịch sử Đảng</h1>
+      <div class="sub">215 câu · Chương 2 + Chương 3 · bấm là chấm ngay</div>
+    </div>
+    <button class="iconbtn" id="soundBtn" aria-label="Bật tắt tiếng">🔊</button>
+  </header>
+  <main id="app"></main>
+</div>
+<script>
+"use strict";
+const DATA = {"chuong2-1": {"title": "Chương 2 (phần I)", "questions": [{"n": 1, "q": "Trong chủ trương “Kháng chiến Kiến quốc”, Đảng đã xác định khẩu hiệu phải nêu cao của cách mạng Việt Nam là gì?", "options": ["Diệt “giặc đói, giặc dốt, giặc ngoại xâm”", "Củng cố chính quyền", "“Dân tộc là trên hết, Tổ quốc là trên hết”", "Cải thiện đời sống cho nhân dân"], "answer": 2}, {"n": 2, "q": "Quốc hội đầu tiên của nước ta được bầu vào thời gian nào?", "options": ["6/1/1945", "6/1/1946", "6/1/1947", "3/11/1946"], "answer": 1}, {"n": 3, "q": "Câu nói: “Vận mệnh dân tộc như ngàn cân treo sợi tóc” là nói về điều gì?", "options": ["Về bối cảnh lịch sử Việt Nam khi cách mạng tháng 8/1945 diễn ra", "Về nạn đói đã cướp đi hơn 2 triệu sinh mạng người Việt Nam (1945)", "Về những khó khăn chồng chất trong kinh tế- chính trị- xã hội giai đoạn 1945-1946", "Về sự thách thức của những người đứng đầu nhà nước VNDCCH non trẻ."], "answer": 2}, {"n": 4, "q": "Nhiệm vụ trọng tâm được xác định trong chủ trương “Kháng chiến Kiến quốc” (25/11/1945) là gì?", "options": ["Giải quyết giặc đói", "Bài trừ nội phản", "Củng cố chính quyền", "Chống giặc ngoại xâm"], "answer": 2}, {"n": 5, "q": "“Độc lập về chính trị, nhân nhượng về kinh tế” là chủ trương Đảng đề ra nhằm đối phó với kẻ thù nào trong giai đoạn 1945-1946?", "options": ["Nhật", "Pháp", "Tưởng", "Anh"], "answer": 1}, {"n": 6, "q": "“Ba mũi giáp công” trong đường lối của Đảng giai đoạn 1965-1975 là gì?", "options": ["Kinh tế, chính trị, văn hoá.", "Công nhân, nông dân, thợ thủ công", "Đồng bằng, trung du, miền núi", "Chính trị, quân sự, binh vận"], "answer": 3}, {"n": 7, "q": "Đối tượng cách mạng được xác định trong nội dung Chính cương của Đảng Lao động Việt Nam (1951) là gì?", "options": ["Địa chủ phong kiến và thực dân Pháp", "Thực dân Pháp và can thiệp Mỹ", "Đê quốc Pháp, can thiệp Mỹ và bọn phong kiến phản động", "Địa chủ phong kiến phản động và can thiệp Mỹ"], "answer": 2}, {"n": 8, "q": "Đường lối kháng chiến chống Pháp của Đảng được thể hiện thông qua văn kiện nào?", "options": ["Lời kêu gọi Toàn quốc kháng chiến (19/12/1946)", "Tác phẩm “Kháng chiến nhất định thắng lợi” (Trường Chinh-1947)", "Chỉ thị Toàn dân kháng chiến (12/12/1946)", "Cả a,b,c đều đúng"], "answer": 3}, {"n": 9, "q": "Chính Cương của Đảng Lao động Việt Nam (1951) đã chỉ ra xã hội Việt Nam có những tính chất nào?", "options": ["Thuộc địa nửa phong kiến", "Dân chủ nhân dân, một phần thuộc địa và nửa phong kiến", "Dân chủ nhân dân", "Nửa phong kiến nửa thuộc địa"], "answer": 1}, {"n": 10, "q": "Hội nghị trung ương nào đã mở đường cho cách mạng miền Nam tiến lên?", "options": ["HNTW 8 (1955)", "HNTW13 (12/1957)", "HNTW 15 (1/1959)", "ĐHĐB III (9/1960)"], "answer": 2}, {"n": 11, "q": "“Toàn dân, toàn diện, lâu dài, tự lực cánh sinh” là nội dung thuộc về?", "options": ["Phương châm kháng chiến", "Tính chất kháng chiến", "Phương pháp kháng chiến", "Mục đích kháng chiến"], "answer": 0}, {"n": 12, "q": "ĐHĐB toàn quốc lần thứ III (9/1960) đã xác định vai trò và nhiệm vụ chiến lược cho miền Bắc như thế nào?", "options": ["Là hậu phương lớn cho tiền tuyến lớn miền Nam, thực hiện hoà bình thống nhất nước nhà.", "Đẩy mạnh cách mạng chủ nghĩa xã hội, xây dựng một nước Việt Nam hoà bình, thống nhất, độc lập, dân chủ, giữ vai trò quyết định trực tiếp.", "Xây dựng và bảo vệ căn cứ địa cách mạng của cả nước, hậu thuẫn cho cách mạng miền Nam, chuẩn bị cho cả nước đi lên CNXH", "Giữ vai trò quyết định nhất, bảo vệ căn cứ địa cả nước, hậu thuẫn cho CMDTDCND ở miền Nam nhanh chóng giành thắng lợi, thực hiện hoà bình thống nhất nước nhà."], "answer": 3}, {"n": 13, "q": "Lực lượng nào được xác định là kẻ thù chính trong chỉ thị Kháng chiến kiến quốc (1945)?", "options": ["Quân đội Mỹ", "Quân đội Tưởng Giới Thạch", "Thực dân Pháp", "Quân đội Anh"], "answer": 2}, {"n": 14, "q": "Lời kêu gọi toàn quốc kháng chiến (Hồ Chí Minh) đã được phát đi trên sóng radio ở phạm vi toàn quốc vào thời gian nào?", "options": ["19/12/1946", "20/12/1946", "22/12/1946", "25/12/1946"], "answer": 1}, {"n": 15, "q": "Thắng lợi của chiến dịch nào trong kháng chiến chống Pháp đã đánh dấu quyền chủ động trên chiến trường thuộc về Việt Nam?", "options": ["Chiến dịch Việt Bắc thu đông (1947)", "Chiến dịch Tây Bắc (1952)", "Chiến dịch biên giới thu đông (1950)", "Chiến dịch Điện Biên Phủ (1954)"], "answer": 2}, {"n": 16, "q": "Mỹ đã chính thức can thiệp vào cuộc chiến tranh Việt Nam ở thời gian nào?", "options": ["1950", "1951", "1952", "1953"], "answer": 1}, {"n": 17, "q": "Tại ĐHĐB lần thứ II (2/1951), Đảng ta đã ra hoạt động công khai trở lại với tên gọi là gì?", "options": ["Đảng Cộng sản Việt Nam", "Đảng Cộng sản Đông Dương", "Đảng Lao động Việt Nam", "Hội những người nghiên cứu chủ nghĩa Mác ở Đông Dương"], "answer": 2}, {"n": 18, "q": "Hiệp định nào đã được kí kết sau thắng lợi của chiến dịch Điện Biên Phủ (1954)?", "options": ["Hiệp định Geneve", "Hiệp định Paris", "Hiệp định Patenotre", "Hiệp định Thượng Hải"], "answer": 0}, {"n": 19, "q": "“Bây giờ chúng ta có thể nhìn thấy rõ chiến thắng (ở Việt Nam) giống như nhìn thấy ánh sáng cuối đường hầm\". Đây là câu nói của ai?", "options": ["Hồ Chí Minh", "Võ Nguyên Giáp", "Salan", "Navarre"], "answer": 3}, {"n": 20, "q": "Đặc điểm lớn nhất của cách mạng Việt Nam sau tháng 7-1954 là gì?", "options": ["Đất nước chia cắt thành 2 miền bởi vĩ tuyến 17", "Miền Bắc độc lập, hoà bình còn miền Nam có chiến tranh", "Phong trào giải phóng dân tộc phát triển mạnh mẽ.", "Một Đảng lãnh đạo hai cuộc cách mạng khác nhau, ở hai miền đất nước có 2 chế độ chính trị khác nhau"], "answer": 3, "manual": true}, {"n": 21, "q": "Đạo luật 10/59 đã ra đời trong chiến lược chiến tranh nào ở miền nam Việt Nam?", "options": ["Chiến tranh đơn phương", "Chiến tranh đặc biệt", "Chiến tranh cục bộ", "Chiến tranh Việt Nam hoá"], "answer": 0}, {"n": 22, "q": "“Ấp chiến lược” là thủ đoạn đặc trưng của hình thức chiến tranh nào?", "options": ["Chiến tranh đơn phương", "Chiến tranh đặc biệt", "Chiến tranh cục bộ", "Chiến tranh Việt Nam hoá"], "answer": 1}, {"n": 23, "q": "Vĩ tuyến 17 thuộc tỉnh nào sau đây?", "options": ["Quảng Bình", "Quảng Trị", "Thừa Thiên Huế", "Đà Nẵng"], "answer": 1}, {"n": 24, "q": "Về đối ngoại, Đảng đã thực hiện nguyên tắc nào trong chỉ thị Kháng chiến Kiến quốc (1945)?", "options": ["Hoa- Việt thân thiện", "Độc lập về chinh trị, nhân nhượng về kinh tế", "Bình đẳng, tương trợ", "Thêm bạn bớt thù"], "answer": 1}, {"n": 25, "q": "Đảng Cộng sản Đông Dương đã ra thông cáo tự ý giải tán vào thời gian nào?", "options": ["06/01/1945", "11/11/1945", "19/05/1945", "06/03/946"], "answer": 1}, {"n": 26, "q": "Sách lược “Triệt để lợi dụng mâu thuẫn kẻ thù, hòa hoãn, nhân nhượng có nguyên tắc” được Đảng ta áp dụng đối với kẻ thù nào?", "options": ["Thực dân Pháp", "Phát xít Nhật", "Quân đội Tưởng Giới Thạch", "Đế quốc Mỹ"], "answer": 2}, {"n": 27, "q": "Hoàn thành nhận định sau: “Chúng ta cần ….để xây dựng nước nhà, cho nên chúng ta đã ép lòng mà nhân nhượng để giữ ……” (Hồ Chí Minh)?", "options": ["Thời gian", "Hoà bình", "Lực lượng", "Độc lập"], "answer": 1}, {"n": 28, "q": "Phương châm tác chiến: \"Tích cực, chủ động, cơ động và linh hoạt; đánh ăn chắc, tiến ăn chắc, chắc thắng thì đánh cho kì thắng, không chắc thắng thì kiên quyết không đánh\"đã được Đảng tasử dụng trong giai đoạn nào?", "options": ["1945-1946", "1946-1948", "1947-1951", "1951-1954"], "answer": 3, "manual": true}, {"n": 29, "q": "Trong Chính cương của Đảng Lao động Việt Nam (1951), động lực cách mạng được xác định là?", "options": ["Gồm công nhân, nông dân, tiểu tư sản thành thị, tiểu tư sản trí thức và tư sản dân tộc...", "Lòng yêu nước, tinh thần quật cường của nhân dân và sự sáng tạo, linh hoạt trong đường lối lãnh đạo của Đảng", "Sự giúp đỡ to lớn của bạn bè thế giới, đặc biệt là các nước trong hệ thống XHCN", "Sự kết hợp các hình thức đấu tranh khéo léo, lợi dụng thiên thời- địa lợi- nhân hoà"], "answer": 0}, {"n": 30, "q": "Thực dân Pháp đã chính thức nổ súng xâm lược Việt Nam lần thứ hai khi nào?", "options": ["Ngày 2-9-2945", "Ngày 3-9-1945", "Ngày 22-9-1940", "Ngày 23-9-1945"], "answer": 3}, {"n": 31, "q": "Trưởng phái đoàn Việt Nam Dân chủ Cộng hòa tham dự hội nghị Fontainebleau là ai?", "options": ["Hồ Chí Minh", "Võ Nguyên Giáp", "Phạm Văn Đồng", "Lê Duẩn"], "answer": 2}, {"n": 32, "q": "Phiên họp đầu tiên của Chính quyền Việt Nam Dân chủ Cộng Hòa diễn ra vào thời gian nào?", "options": ["Ngày 2-9-1945", "Ngày 3-9-1945", "Ngày 6-9-1945", "Ngày 10-9-1945"], "answer": 1}, {"n": 33, "q": "Chủ tịch Hồ Chí Minh đã trao tặng đồng bào Nam Bộ danh hiệu nào dưới đây?", "options": ["Anh hùng cách mạng", "Quê hương Đồng Khởi", "Đất thép thành đồng", "Thành đồng Tổ quốc"], "answer": 3}, {"n": 34, "q": "BCHTW Đảng đã ban hành chỉ thị Kháng chiến Kiến quốc vào thời gian nào?", "options": ["Ngày 12-12-1946", "Ngày 19-12-1946", "Ngày 25-11-1945", "Ngày 23-9-1946"], "answer": 2}, {"n": 35, "q": "Nội dung nào dưới đây thể hiện đường lối “kháng chiến toàn dân”?", "options": ["Đánh địch trên mọi mặt trận từ kinh tế, văn hóa, chính trị tới xã hội", "Động viên toàn dân tích cực tham gia kháng chiến", "Lực lượng cách mạng là toàn bộ quần chúng nhân dân", "Tất cả đáp án đều đúng"], "answer": 1}, {"n": 36, "q": "Hiệp định Sơ bộ ngày 06-03-1946 được kí giữa 2 Chính phủ Việt Nam Dân chủ Cộng hòa và Pháp nhằm mục đích gì?", "options": ["Thông qua Pháp đuổi hết quân Tưởng và Nhật về nước", "Buộc Pháp phải công nhận nền độc lập của Việt Nam", "Tranh thủ sự ủng hộ của Pháp để chống lại Tưởng", "Để lập lại hòa bình ở miền Bắc Việt Nam"], "answer": 1}, {"n": 37, "q": "Chủ trương “Dàn hòa với Pháp” được Đảng ra đưa ra trên bối cảnh nào?", "options": ["Khi Pháp và Tưởng kí Hiệp ước Hoa- Pháp (28-2-1946)", "Khi Pháp lăm le đưa quân ra miền Bắc Việt Nam", "Khi Đảng muốn tập trung lực lượng đánh Tưởng", "Khi Đảng chủ đích tập trung lực lượng đánh quân Anh và Nhật"], "answer": 0}, {"n": 38, "q": "Pháp đã nổ súng xâm lược lần 2 Việt Nam ở địa điểm nào?", "options": ["Bán đảo Sơn Trà (Đà Nẵng)", "Sài Gòn- Chợ Lớn", "Hà Nội", "Hải Phòng"], "answer": 1}, {"n": 39, "q": "Có bao nhiêu nhiệm vụ được Đảng ta nêu ra trong Chỉ thị Kháng chiến Kiến quốc (1945)?", "options": ["2", "3", "4", "5"], "answer": 2}, {"n": 40, "q": "Thuận lợi cơ bản nhất của nước Việt Nam Dân chủ Cộng hòa sau cách mạng Tháng Tám năm 1945 là:", "options": ["Việt Nam trở thành quốc gia độc lập, tự do và xây dựng được chính quyền của riêng mình", "Nhân dân Việt Nam từ thân phận nô lệ, bị áp bức trở thành chủ nhân của chế độ dân chủ mới", "Đảng Cộng sản trở thành Đảng cầm quyền lãnh đạo cách mạng trong cả nước", "Nhân dân đoàn kết, tin tưởng vào sự lãnh đạo của Đảng, của Chủ tịch Hồ Chí Minh"], "answer": 0}, {"n": 41, "q": "Nội dung nào sau đây không phải là tình hình thuận lợi của Việt Nam sau Cách mạng Tháng Tám?", "options": ["Việt Nam trở thành quốc gia độc lập, tự do", "nhân dân Việt Nam từ thân phận nô lệ, bị áp bức trở thành chủ nhân của chế độ dân chủ mới", "Đảng Cộng sản trở thành Đảng cầm quyền lãnh đạo cách mạng trong cả nước", "Liên Xô ủng hộ lập trường độc lập của Việt Nam"], "answer": 3}, {"n": 42, "q": "“Diệt Cộng, cầm Hồ” là âm mưu thâm độc của lực lượng ngoại xâm nào?", "options": ["Quân Tưởng Giới Thạch", "Quân Pháp và tay sai", "Quân Anh", "Quân Nhật"], "answer": 0}, {"n": 43, "q": "Ngày 3/9/1945, Chính phủ lâm thời họp phiên đầu tiên đã đề ra những nhiệm vụ cấp bách của chính quyền cách mạng và xác định nhiệm vụ lớn là?", "options": ["Diệt giặc đói", "Diệt giặc dốt", "Diệt giặc ngoại xâm", "Diệt giặc đói, giặc dốt, giặc ngoại xâm"], "answer": 3}, {"n": 44, "q": "Chỉ thị Kháng chiến kiến quốc (25/11/1945) của Ban Chấp hành Trung ương Đảng xác định, mục tiêu phải nêu cao của CMVN là:", "options": ["Dân tộc giải phóng", "Bảo vệ thành quả của cách mạng Tháng Tám", "Đập tan âm mưu xâm lược của thực dân Pháp", "Chống Pháp ở Nam Bộ, chống quân đội Tưởng Giới Thạch ở miền Bắc"], "answer": 0}, {"n": 45, "q": "Ngày 6/1/1946 có ý nghĩa như thế nào với lịch sử dân tộc Việt Nam?", "options": ["Là ngày lần đầu tiên cử tri cả nước được thực hiện quyền công dân đi bỏ phiếu để bầu ra Quốc hội của nước Việt Nam Dân chủ Cộng hòa", "Là ngày bản Hiến pháp đầu tiên của Nhà nước Việt Nam Dân chủ Cộng hòa được thông qua", "Là ngày Chủ tịch Hồ Chí Minh thay mặt Chính phủ Việt Nam Dân chủ Cộng hòa ký với đại diện Chính phủ Cộng hòa Pháp tại Hà Nội bản Hiệp định sơ bộ", "Là ngày Ban Chấp hành Trung ương Đảng ra chỉ thị Kháng chiến kiến quốc"], "answer": 0}, {"n": 46, "q": "Chủ trương và sách lược của Trung ương Đảng trong việc đối phó với các lực lượng đế quốc sau Cách mạng Tháng Tám năm 1945 là:", "options": ["Thêm bạn bớt thù", "Hoa - Việt thân thiện", "Độc lập về chính trị, nhân nhượng về kinh tế đối với Pháp", "Tất cả các đáp án trên"], "answer": 3}, {"n": 47, "q": "Trong đấu tranh ngoại giao với Pháp và Tưởng, từ tháng 9/1945 đến 3/1946, Đảng chủ trương?", "options": ["Hòa với Pháp", "Hòa với Tưởng", "Hòa với Pháp và Tưởng", "Đánh cả Pháp và Tưởng"], "answer": 1}, {"n": 48, "q": "Trong đấu tranh ngoại giao với Pháp và Tưởng, từ tháng 3/1946 đến 12/1946, Đảng chủ trương?", "options": ["Hòa với Pháp và Tưởng", "Đánh cả Pháp và Tưởng", "Hòa với Tưởng", "Hòa với Pháp"], "answer": 3}, {"n": 49, "q": "Sau khi ký bản Hiệp định Sơ bộ ngày 6/3/1946, ngày 9/3/1946 Ban Thường vụ Trung ương Đảng đã ra chỉ thị nào dưới đây?", "options": ["Chỉ thị “Kháng chiến kiến quốc”", "Chỉ thị “Hoà để tiến”", "Chỉ thị “Toàn quốc kháng chiến”", "Chỉ thị “Nhật - Pháp bắn nhau và hành động của chúng ta”"], "answer": 1}, {"n": 50, "q": "Từ ngày 31/5/1946 đến ngày 20/10/1946, khi chủ tịch Hồ Chí Minh cùng phái đoàn của Chính phủ Việt Nam Dân chủ Cộng hòa thăm chính thức nước Cộng hòa Pháp, ai giữ quyền chủ tịch nước?", "options": ["Tôn Đức Thắng", "Huỳnh Thúc Kháng", "Phạm Văn Đồng", "Trường Chinh"], "answer": 1}, {"n": 51, "q": "Hội nghị nào diễn ra vào tháng 10/1946 đã nhận định “Không sớm thì muộn, Pháp sẽ đánh mình và mình cũng nhất định phải đánh Pháp”?", "options": ["Hội nghị Bộ chính trị", "Hội nghị Quân sự toàn quốc lần thứ I", "Hội nghị Ban chấp hành TƯ Đảng VIII", "Hội nghị Ban Bí thư"], "answer": 1}, {"n": 52, "q": "“Mỗi người dân là một chiến sĩ, mỗi làng xã là một pháo đài, mỗi phố là một mặt trận” thể hiện tính chất nào của đường lối kháng chiến chống Pháp?", "options": ["Tính chất toàn dân", "Tính chất toàn diện", "Tính chất lâu dài", "Tính chất dựa vào sức mình là chính"], "answer": 0}, {"n": 53, "q": "Khi cuộc kháng chiến toàn quốc chống thực dân Pháp bùng nổ, sự chiến đấu của quân và dân địa phương nào là điển hình cho tinh thần “Quyết tử cho Tổ quốc quyết sinh”?", "options": ["Hà Nội", "Sài Gòn", "Đà Nẵng", "Quảng Nam"], "answer": 0}, {"n": 54, "q": "Thắng lợi của chiến dịch nào đã bảo toàn tuyệt đối an toàn cơ quan đầu não và căn cứ địa kháng chiến, đánh bại hoàn toàn ảo vọng chiến tranh đánh nhanh, thắng nhanh của thực dân Pháp?", "options": ["Chiến dịch Việt Bắc thu đông 1947", "Chiến dịch Biên giới thu đông 1950", "Chiến dịch Hòa Bình 1951", "Chiến dịch Điện Biên Phủ 1954"], "answer": 0}, {"n": 55, "q": "Trong kháng chiến chống thực dân Pháp, chiến dịch quân sự lớn đầu tiên do ta chủ động mở là chiến dịch nào?", "options": ["Chiến dịch Việt Bắc thu đông (1947)", "Chiến dịch Biên Giới thu đông (1950)", "Chiến dịch Hà - Nam - Ninh (1951)", "Chiến dịch Điện Biên Phủ (1954)"], "answer": 1}, {"n": 56, "q": "Chiến dịch Biên giới thu đông năm 1950 do Đảng và Chính phủ Việt Nam đề ra không nhằm thực hiện mục tiêu nào sau đây?", "options": ["Tiêu diệt một bộ phận sinh lực địch", "Khai thông đường sang Trung Quốc, từ đó mở rộng kết nối với thế giới", "Củng cố và mở rộng căn cứ địa Việt Bắc, tạo đà thúc đẩy sự phát triển của cuộc kháng chiến", "Giam chân địch trên tuyến biên giới Việt - Trung"], "answer": 3}, {"n": 57, "q": "Chính cương Đảng Lao động Việt Nam xác định động lực của cách mạng Việt Nam có nền tảng là?", "options": ["Công nhân và nông dân", "Công nhân, nông dân và lao động trí óc", "Công nhân và lao động trí óc", "Nông dân và lao động trí óc"], "answer": 1}, {"n": 58, "q": "Đại hội đại biểu lần thứ mấy của Đảng được coi là “Đại hội kháng chiến kiến quốc”?", "options": ["Đại hội lần thứ I (3/1935)", "Đại hội lần thứ II (2/1951)", "Đại hội lần thứ III (9/1969)", "Đại hội lần thứ IV (12/1976)"], "answer": 1}, {"n": 59, "q": "Trong chiến dịch Điện Biên Phủ đồng chí nào làm Tư lệnh kiêm Bí thư Đảng ủy chiến dịch?", "options": ["Đồng chí Võ Nguyên Giáp", "Đồng chí Văn Tiến Dũng", "Đồng chí Nguyễn Chí Thanh", "Đồng chí Lê Đức Anh"], "answer": 0}, {"n": 60, "q": "Điểm mạnh trong kế hoạch Nava của Pháp và Mỹ trên chiến trường Đông Dương là:", "options": ["Tập trung một đội quân cơ động mạnh nhất và phương tiện chiến tranh nhiều nhất", "Phân tán và giải đều lực lượng ra khắp các chiến trường", "Tập trung tối đa lực lượng chủ lực ở đồng bằng Bắc Bộ", "Sử dụng các phương tiện, vũ khí hiện đại"], "answer": 0}, {"n": 61, "q": "Chiến dịch nào có khẩu hiệu hành động là “Tất cả cho tiền tuyến, tất cả để chiến thắng”?", "options": ["Chiến dịch Việt Bắc thu đông (1947)", "Chiến dịch Biên giới thu đông (1950)", "Chiến dịch Hà-Nam-Ninh (1951)", "Chiến dịch Điện Biên Phủ (1954)"], "answer": 3}, {"n": 62, "q": "Tập đoàn cứ điểm Điện Biên Phủ do Pháp xây dựng được ví như?", "options": ["Pháo đài khổng lồ không thể công phá", "Con nhím khổng lồ giữa núi rừng Tây Bắc", "Một cỗ máy để nghiền Việt Minh", "Tất cả các đáp án trên"], "answer": 3}, {"n": 63, "q": "“Tích cực, chủ động, cơ động, linh hoạt” là phương châm tác chiến của Việt Nam trong?", "options": ["Thu đông 1947", "Thu đông 1950", "Đông xuân 1952-1953", "Đông xuân 1953-1954"], "answer": 3}, {"n": 64, "q": "Nguyên nhân cơ bản nhất quyết định sự thắng lợi cuộc kháng chiến chống thực dân Pháp (1945-1954)?", "options": ["Có sự lãnh đạo đúng đắn của Đảng", "Toàn Đảng, toàn dân và toàn quân Việt Nam đoàn kết một lòng.", "Xây dựng được hậu phương vững chắc", "Nhân dân ba nước Đông Dương đoàn kết chiến đấu"], "answer": 0}, {"n": 65, "q": "Nội dung nào sau đây không phải là ngyên nhân chủ quan làm nên thắng lợi của cuộc kháng chiến chống thực dân Pháp (1945-1954)?", "options": ["Xây dựng được căn cứ hậu phương rộng lớn, vững chắc về mọi mặt", "Nhân dân ba nước Đông Dương đoàn kết chiến đấu", "Sự lãnh đạo sang suốt của Đảng, với đường lối kháng chiến đúng đắn và sáng tạo", "Lực lượng vũ trang 3 thứ quân sớm được xây dựng và không ngừng lớn mạnh"], "answer": 1}]}, "chuong2-2": {"title": "Chương 2 (phần II)", "questions": [{"n": 1, "q": "Toàn bộ quân đội viễn chinh Pháp và tay sai đã rút khỏi miền Bắc vào thời gian nào?", "options": ["10/10/1954", "16/05/1955", "13/09/1954", "21/07/1954"], "answer": 1}, {"n": 2, "q": "Tháng 9/1954, Bộ Chính trị đã đề ra nhiệm vụ chủ yếu nào cho miền Bắc?", "options": ["Hàn gắn vết thương chiến tranh, phục hồi kinh tế quốc dân", "Củng cố miền Bắc, làm hậu phương cho miền Nam", "Chống đế quốc Mỹ và tay sai", "Thực hiện thống nhất, hoàn thành độc lập và dân chủ"], "answer": 0}, {"n": 3, "q": "Để phục hồi kinh tế miền Bắc giai đoạn sau năm 1954, Đảng đã chỉ đạo lấy khôi phục và phát triển sản xuất ngành gì làm trọng tâm?", "options": ["Công nghiệp", "Thương nghiệp", "Nông nghiệp", "Cải cách ruộng đất"], "answer": 2}, {"n": 4, "q": "“Ba mũi giáp công” trong đường lối của Đảng giai đoạn 1965-1975 là gì?", "options": ["Kinh tế, chính trị, văn hoá.", "Công nhân, nông dân, thợ thủ công", "Đồng bằng, trung du, miền núi", "Chính trị, quân sự, binh vận"], "answer": 3}, {"n": 5, "q": "Hội nghị trung ương nào đã mở đường cho cách mạng miền Nam tiến lên?", "options": ["HNTW 8 (1955)", "HNTW13 (12/1957)", "HNTW 15 (1/1959)", "ĐHĐB III (9/1960)"], "answer": 2}, {"n": 6, "q": "“Đánh địch trên mọi mặt trận, mọi lĩnh vực...” là nội dung của đường lối nào dưới đây?", "options": ["Kháng chiến toàn dân", "Kháng chiến toàn diện", "Kháng chiến lâu dài", "Kháng chiến tự lực cánh sinh"], "answer": 1}, {"n": 7, "q": "Tên gọi “Đảng Lao đông Việt Nam” xuất hiện từ thời gian nào và ở đâu?", "options": ["2/1951 tại ĐHĐBTQ lần thứ II", "9/1960 tại ĐHĐBTQ lần thứ III", "12/1976 tại ĐHĐBTQ lần thứ IV", "12/1986 tại ĐHĐBTQ lần thứ VI"], "answer": 0}, {"n": 8, "q": "HNBCHTW lần thứ 6 (7/1954) đã chỉ ra kẻ thù chính của chúng ta là đối tượng nào?", "options": ["Thực dân Pháp", "Phát xít Nhật", "Đế quốc Mỹ", "Chế độ Mỹ- Diệm"], "answer": 2}, {"n": 9, "q": "Ai đã được bầu làm Tổng bí thư tại ĐHĐBTQ lần thứ II (1951)?", "options": ["Trường Chinh", "Lê Hồng Phong", "Nguyễn Ái Quốc", "Trần Phú"], "answer": 0}, {"n": 10, "q": "ĐHĐB toàn quốc lần thứ III (9/1960) đã xác định vai trò và nhiệm vụ chiến lược cho miền Bắc như thế nào?", "options": ["Là hậu phương lớn cho tiền tuyến lớn miền Nam, thực hiện hoà bình thống nhất nước nhà.", "Đẩy mạnh cách mạng chủ nghĩa xã hội, xây dựng một nước Việt Nam hoà bình, thống nhất, độc lập, dân chủ, giữ vai trò quyết định trực tiếp.", "Xây dựng và bảo vệ căn cứ địa cách mạng của cả nước, hậu thuẫn cho cách mạng miền Nam, chuẩn bị cho cả nước đi lên CNXH", "Giữ vai trò quyết định nhất, bảo vệ căn cứ địa cả nước, hậu thuẫn cho CMDTDCND ở miền Nam nhanh chóng giành thắng lợi, thực hiện hoà bình thống nhất nước nhà."], "answer": 3}, {"n": 11, "q": "Mỹ đã áp dụng ở miền Nam Việt Nam bao nhiêu chiến lược chiến tranh (1954-1975)?", "options": ["2 chiến lược", "3 chiến lược", "4 chiến lược", "5 chiến lược"], "answer": 2}, {"n": 12, "q": "“3 vùng chiến lược” được xác định trong đường lối chống Mỹ giai đoạn 1965-1975 là gì?", "options": ["Thành thị - rừng núi - đồng bằng", "Đô thị- rừng núi- trung du", "Quân sự- chính trị- binh vận", "Kinh tế- văn hoá- chính trị"], "answer": 0}, {"n": 13, "q": "Thực chất của chiến lược “Việt Nam hoá chiến tranh” là gì?", "options": ["Lấy chiến tranh nuôi chiến tranh", "Dùng quân viễn chinh, chư hầu để giảm thương vong cho lính Mỹ trên chiến trường", "Dùng người Việt đánh người Việt", "Cả a, b,c đều sai"], "answer": 2}, {"n": 14, "q": "Đặc điểm lớn nhất của cách mạng Việt Nam sau tháng 7-1954 là gì?", "options": ["Đất nước chia cắt thành 2 miền bởi vĩ tuyến 17", "Miền Bắc độc lập, hoà bình còn miền Nam có chiến tranh", "Phong trào giải phóng dân tộc phát triển mạnh mẽ.", "Một Đảng lãnh đạo hai cuộc cách mạng khác nhau, ở hai miền đất nước có 2 chế độ chính trị khác nhau"], "answer": 3}, {"n": 15, "q": "Ngày 13/5/1957, Ngô Đình Diệm đã có tuyên bố gì liên quan đến chiến tranh tại miền Nam Việt Nam?", "options": ["“Tố cộng diệt cộng”", "“Biên giới Hoa Kỳ kéo dài đến vĩ tuyến 17”", "“Đặt miền Nam trong tình trạng chiến tranh”", "“Ấp chiến lược là quốc sách của chúng ta”"], "answer": 1}, {"n": 16, "q": "Tháng 8 năm 1956, đồng chí Lê Duẩn đã dự thảo văn kiện nào dưới đây?", "options": ["Hội nghị mở đường cho cách mạng miền Nam tiến lên", "Tất cả để đánh thắng giặc Mỹ xâm lược", "Đề cương đường lối cách mạng Việt Nam ở miền Nam", "Tổng tiến công và nổi dậy của cách mạng Việt Nam"], "answer": 2}, {"n": 17, "q": "Đạo luật 10/59 đã ra đời trong chiến lược chiến tranh nào ở miền nam Việt Nam?", "options": ["Chiến tranh đơn phương", "Chiến tranh đặc biệt", "Chiến tranh cục bộ", "Chiến tranh Việt Nam hoá"], "answer": 0}, {"n": 18, "q": "Mặt trận Dân tộc giải phóng miền Nam Việt Nam được thành lập vào thời gian nào?", "options": ["Ngày 17/01/1960", "Ngày 02/12/1960", "Ngày 20/12/1960", "Ngày 03/02/1960"], "answer": 2}, {"n": 19, "q": "Ai là Chủ tịch đầu tiên của Mặt trận Dân tộc giải phóng miền Nam Việt Nam?", "options": ["Hồ Chí Minh", "Lê Duẩn", "Trường Chinh", "Nguyễn Hữu Thọ"], "answer": 3}, {"n": 20, "q": "Tại Đại hội III (1960) đã xác định đường lối chung của cách mạng Việt Nam là gì?", "options": ["Miền Bắc hòa bình, miền Nam chiến tranh", "Phải thực hiện đồng thời hai chiến lược cách mạng khác nhau ở hai miền", "Một Đảng lãnh đạo hai cuộc cách mạng khác nhau ở 2 miền đất nước có hai chế độ chính trị khác nhau", "Miền Bắc là hậu phương, miền Nam là tiền tuyến"], "answer": 1}, {"n": 21, "q": "Ngày 22/7/1954, Hồ Chí Minh ra lời kêu gọi: “Trung Nam Bắc đều là bờ cõi của ta, nước ta nhất định sẽ thống nhất, đồng bào cả nước nhất định sẽ được giải phóng”. Lời kêu gọi này nằm trong văn kiện nào dưới đây?", "options": ["Lời kêu gọi toàn quốc kháng chiến (19/12/1946)", "Lời kêu gọi của chủ tịch Hồ Chí Minh (17/7/1966)", "Tác phẩm: Kháng chiến nhất định thắng lợi (1947)", "Lời kêu gọi đồng bào và cán bộ, chiến sĩ cả nước"], "answer": 3}, {"n": 22, "q": "Đường lối kháng chiến chống Mỹ cứu nước được đề ra tại Hội nghị nào dưới đây?", "options": ["HN Bộ Chính trị tháng 1 và tháng 2 năm 1962", "HN Bộ Chính trị tháng 9 năm 1964", "HN lần thứ 11 và 12 năm 1965", "HN lần thứ 9 năm 1963"], "answer": 2}, {"n": 23, "q": "Ngày 10/8/1961, Mỹ đã thực hiện hành động gì đối với Việt Nam?", "options": ["Phát động chiến tranh đặc biệt tại miền Nam Việt Nam", "Mỹ bắt đầu rải chất độc dioxin xuống miền Nam Việt Nam", "Mỹ bắt đầu thực hiện quốc sách “Ấp chiến lược”", "Dùng quân viễn chinh và chư hầu tham chiến tại Việt Nam"], "answer": 1}, {"n": 24, "q": "“Ấp chiến lược” là thủ đoạn đặc trưng của hình thức chiến tranh nào?", "options": ["Chiến tranh đơn phương", "Chiến tranh đặc biệt", "Chiến tranh cục bộ", "Chiến tranh Việt Nam hoá"], "answer": 1}, {"n": 25, "q": "Vĩ tuyến 17 thuộc tỉnh nào sau đây?", "options": ["Quảng Bình", "Quảng Trị", "Thừa Thiên Huế", "Đà Nẵng"], "answer": 1}, {"n": 26, "q": "Đảng xác định đế quốc Mỹ là kẻ thù chính của nhân dân Việt Nam tại Hội nghị nào?", "options": ["HNTW 6 (7/1954)", "HNTW 8 (1955)", "HNTW 13 (1957)", "HNTW 15 (1959)"], "answer": 0}, {"n": 27, "q": "Thắng lợi nào được đánh giá là bước nhảy vọt có ý nghĩa lịch sử của cách mạng miền Nam, chuyển cách mạng từ thế giữ gìn lực lượng sang thế tiến công, từ khởi nghĩa từng phần sang chiến tranh cách mạng chống chủ nghĩa thực dân mới của Mỹ?", "options": ["Phong trào Đồng Khởi", "Tổng tiến công và nổi dậy Tết Mậu Thân", "Chiến dịch Hồ Chí Minh", "Chiến dịch Điện Biên Phủ"], "answer": 0}, {"n": 28, "q": "Chiến thuật “Trực thăng vận” và “Thiết xa vận” được Mỹ áp dụng trong giai đoạn nào ở miền Nam Việt Nam?", "options": ["1954-1960", "1961-1965", "1965-1968", "1969-1975"], "answer": 1}, {"n": 29, "q": "Trong Thư chúc mừng năm mới (01/01/1969) Chủ tịch Hồ Chí Minh đã khẳng định điều gì?", "options": ["“Nước Việt Nam là một, Dân tộc Việt Nam là một.”", "“Sông có thể cạn, núi có thể mòn, song chân lý đó không bao giờ thay đổi”", "“Vì độc lập, vì tự do, đánh cho Mỹ cút, đánh cho Ngụy nhào”", "“Tất cả vì miền Nam thương yêu. Tất cả vì miền Nam ruột thịt”"], "answer": 2}, {"n": 30, "q": "Các lực lượng vũ trang ở miền Nam được thống nhất với tên gọi Quân giải phóng miền Nam Việt Nam vào thời gian nào?", "options": ["15/02/1961", "02/01/1963", "01/11/1963", "20/12/1960"], "answer": 0}, {"n": 31, "q": "Điểm khác biệt của chiến lược “Chiến tranh cục bộ” so với các chiến lược khác mà Mỹ đã áp dụng tại Việt Nam là gì?", "options": ["Dùng quân viễn chinh và chư hầu làm lực lượng chính", "Dùng người Việt đánh người Việt", "Lấy chiến tranh nuôi chiến tranh", "Chiến lược toàn cầu “Phản ứng linh hoạt”"], "answer": 0}, {"n": 32, "q": "Giai đoạn 1965-1968, Mỹ đã thi hành chiến lược chiến tranh nào tại miền Nam Việt Nam?", "options": ["Chiến tranh đơn phương", "Chiến tranh đặc biệt", "Chiến tranh cục bộ", "Chiến tranh Việt Nam hoá"], "answer": 2}, {"n": 33, "q": "Nhiệm vụ và mối quan hệ giữa cách mạng hai miền Nam-Bắc giai đoạn 1965-1975 được xác định như thế nào?", "options": ["Miền Bắc là hậu phương, miền Nam là Thành đồng Tổ quốc", "Miền Bắc là chiến khu, miền Nam là chiến trường", "Miền Nam là chiến trường, miền Bắc là hậu phương", "Miền Nam là tiền tuyến lớn, miền Bắc là hậu phương lớn"], "answer": 3}, {"n": 34, "q": "Mỹ đã dựng nên sự kiện nào để mở rộng chiến tranh ra miền Bắc Việt Nam?", "options": ["Vịnh Bắc Bộ (8/1964)", "Điện Biên Phủ trên không (12/1972)", "Tổng tiến công và nổi dậy Tết Mậu Thân (1968)", "Kế hoạch Staley- Taylor (1961-1963)"], "answer": 0}, {"n": 35, "q": "Chiến lược Chiến tranh cục bộ của Mỹ phá sản sau thất bại nào?", "options": ["Phong trào Đồng Khởi", "Tổng tiến công và nổi dậy Tết Mậu Thân", "Chiến dịch Hồ Chí Minh", "Chiến dịch Điện Biên Phủ"], "answer": 1}, {"n": 36, "q": "Cuộc chiến oanh liệt của Quân giải phóng ở Thành cổ Quảng Trị diễn ra trong khoảng thời gian nào dưới đây?", "options": ["28/06/1972-16/09/1972", "02/09/1969-23/09/1969", "18/12/1972-30/12/1972", "30/12/1969-15/01/1970"], "answer": 0}, {"n": 37, "q": "Câu nói: “Không có gì quý hơn độc lập tự do” (Hồ Chí Minh) được đưa ra vào thời gian và văn kiện nào?", "options": ["Lời kêu gọi toàn quốc kháng chiến (19/12/1946)", "Lời kêu gọi của chủ tịch Hồ Chí Minh (17/7/1966)", "Tác phẩm: Kháng chiến nhất định thắng lợi (1947)", "Chính cương của Đảng Lao động Việt Nam (1951)"], "answer": 1}, {"n": 38, "q": "Thắng lợi nào đã kết thúc Chiến lược Chiến tranh đơn phương của Mỹ tại miền Nam Việt Nam?", "options": ["Phong trào Đồng Khởi (1960)", "Chiến dịch Điện Biên Phủ trên không (1972)", "Tổng tiến công và nổi dậy Tết Mậu Thân (1968)", "Chiến dịch Hồ Chí Minh (1975)"], "answer": 0}, {"n": 39, "q": "Ba trụ cột: “Xây dựng chính quyền Sài Gòn từ trung ương đến cơ sở mạnh, xây dựng quân đội mạnh, bình định nông thôn” là nội dung của chiến lược nào dưới đây?", "options": ["Chiến tranh đơn phương", "Chiến tranh đặc biệt", "Chiến tranh cục bộ", "Chiến tranh Việt Nam hoá"], "answer": 1}, {"n": 40, "q": "Cuộc phản công chiến lược mùa khô 1965-1966 của Mỹ có mục tiêu là gì?", "options": ["“Tố cộng Diệt cộng”", "“Tìm diệt” và “Bình định”", "“Phản công” và “Bình định”", "“Đánh nhanh, thắng nhanh”"], "answer": 1}, {"n": 41, "q": "Phương châm “bốn bám” của quân và dân các vùng nông thôn miền Nam trong giai đoạn 1966-1967 có nghĩa là gì?", "options": ["Cấp trên bám cấp dưới; Đảng bám dân; Dân bám đất; Bộ đội, du kích bám địch, đánh địch", "Dân bám làng; Dân bám đất; Đảng bám dân; Bộ đội bám dân", "Đảng bám dân; Quân bám dân; Dân bám làng; Bộ đội bám địch", "Dân bám ấp; Bộ đội bám dân; Du kích bám địch; Dân bám đất"], "answer": 0}, {"n": 42, "q": "Chính phủ cách mạng lâm thời Cộng hòa miền Nam Việt Nam được thành lập vào thời gian nào?", "options": ["13/05/1968", "30/10/1968", "24/7/1969", "06/06/1969"], "answer": 3}, {"n": 43, "q": "“Đây là trận chiến lược có tính chất bước ngoặt, khởi đầu quá trình đi đến thất bại hoàn toàn của Mỹ và Ngụy quyền Sài Gòn.” Đây là trận chiến nào?", "options": ["Phong trào Đồng Khởi (1960)", "Chiến dịch Điện Biên Phủ trên không (1972)", "Tổng tiến công và nổi dậy Tết Mậu Thân (1968)", "Chiến dịch Hồ Chí Minh (1975)"], "answer": 2}, {"n": 44, "q": "“Xương sống” của chiến lược “Việt Nam hóa chiến tranh” là lực lượng nào?", "options": ["Ngụy quân Sài Gòn", "Quân viễn chinh và chư hầu của Mỹ", "Liên quân Mỹ- Ngụy", "Binh lính Mỹ"], "answer": 0}, {"n": 45, "q": "Chính phủ Mỹ tuyên bố ngừng mọi hoạt động phá hoại miền Bắc và trở lại bàn đàm phán ở Paris vào thời gian nào?", "options": ["30/12/1972", "15/01/1973", "16/09/1972", "23/09/1969"], "answer": 1}, {"n": 46, "q": "Trận Điện Biên Phủ trên không diễn ra trong khoảng thời gian nào và ở đâu?", "options": ["13/3/1954-07/05/1954", "28/06/1972-16/09/1972", "02/09/1969-23/09/1969", "18/12/1972-30/12/1972"], "answer": 3}, {"n": 47, "q": "Chiến dịch Hồ Chí Minh đã toàn thắng vào thời gian nào?", "options": ["07/05/1954", "30/08/1945", "30/04/1975", "30/12/1972"], "answer": 2}, {"n": 48, "q": "Ai đã làm Trưởng đoàn của Phái đoàn Việt Nam tham dự HN Geneva (1954)?", "options": ["Hồ Chí Minh", "Võ Nguyên Giáp", "Trường Chinh", "Phạm Văn Đồng"], "answer": 3}, {"n": 49, "q": "Ngày 07/04/1974, Tổng Tư lệnh Võ Nguyên Giáp ra mệnh lệnh nào dưới đây?", "options": ["“Thần tốc, thần tốc hơn nữa, táo bạo, táo bạo hơn nữa…”", "“Chuyển từ đánh nhanh sang đánh chắc, tiến chắc…”", "“Chắc thắng mới đánh, không chắc thắng kiên quyết không đánh”", "“Táo bạo, bất ngờ, quyết chiến và toàn thắng”"], "answer": 0}, {"n": 50, "q": "Sau hiệp định nào, Mỹ đã rút quân khỏi Việt Nam?", "options": ["Hiệp định Geneva", "Hiệp định Paris", "Hiệp định Sơ bộ", "Hiệp định Mỹ- Việt"], "answer": 1}, {"n": 51, "q": "Khẩu hiệu chung được đề ra tại Hội nghị Trung ương lần thứ 11 và 12 (1965) là gì?", "options": ["“Tất cả để đánh thắng giặc Mỹ xâm lược”", "“Cho dù có phải đốt cháy cả dãy Trường Sơn cũng phải thống nhất đất nước”", "“Trường kì kháng chiến nhất định thắng lợi”", "“Cho dù phải hi sinh tất cả, quyết không chịu mất nước, không chịu làm nô lệ”"], "answer": 0}, {"n": 52, "q": "“3 vùng chiến lược” được xác định trong đường lối chống Mỹ giai đoạn 1965-1975 là gì?", "options": ["Đô thị - miền núi -nông thôn đồng bằng", "Đô thị- rừng núi- trung du đồng bằng", "Quân sự- chính trị- binh vận", "Kinh tế- văn hoá- chính trị"], "answer": 0}, {"n": 53, "q": "Mỹ đã áp dụng ở miền Nam Việt Nam bao nhiêu chiến lược chiến tranh (1954-1975)?", "options": ["2 chiến lược", "3 chiến lược", "4 chiến lược", "5 chiến lược"], "answer": 2}, {"n": 54, "q": "Thực chất của chiến lược “Việt Nam hoá chiến tranh” là gì?", "options": ["Lấy chiến tranh nuôi chiến tranh", "Dùng quân viễn chinh, chư hầu để giảm thương vong cho lính Mỹ trên chiến trường", "Dùng người Việt đánh người Việt", "Cả a, b,c đều sai"], "answer": 2}, {"n": 55, "q": "Sau hiệp định nào, Mỹ đã rút quân khỏi Việt Nam?", "options": ["Hiệp định Geneva", "Hiệp định Paris", "Hiệp định Sơ bộ", "Hiệp định Mỹ- Việt"], "answer": 1}, {"n": 56, "q": "Đảng xác định đế quốc Mỹ là kẻ thù chính của nhân dân Việt Nam tại Hội nghị nào?", "options": ["HNTW 6 (7/1954)", "HNTW 8 (1955)", "HNTW 13 (1957)", "HNTW 15 (1959)"], "answer": 0, "manual": true}, {"n": 57, "q": "Chiến dịch Hồ Chí Minh đã toàn thắng vào thời gian nào?", "options": ["07/05/1954", "30/08/1945", "30/04/1975", "30/12/1972"], "answer": 2, "manual": true}, {"n": 58, "q": "Chuyển cách mạng miền Nam từ thế giữ gìn lực lượng sang thế tiến công là nội dung của giai đoạn nào?", "options": ["1954-1960", "1961-1965", "1965-1968", "1969-1975"], "answer": 0}, {"n": 59, "q": "Đồng chí nào là người dự thảo Đường lối cách mạng miền Nam (8/1956)?", "options": ["Phạm Hùng", "Lê Đức Thọ", "Phạm Văn Đồng", "Lê Duẩn"], "answer": 3}, {"n": 60, "q": "Sự kiện nào dưới đây của quân và dân miền Nam trong cuộc kháng chiến chống Mỹ (1954-1975) đã đánh dấu cách mạng miền Nam chuyển từ thế giữ gìn lực lượng sang thế tiến công?", "options": ["Chiến thắng Bình Giã", "Chiến thắng Ấp Bắc", "Phong trào “Đồng Khởi”", "Chiến thắng Vạn Tường"], "answer": 2}, {"n": 61, "q": "Đại hội đại biểu lần thứ mấy của Đảng là “Đại hội xây dựng chủ nghĩa xã hội ở miền Bắc và đấu tranh hòa bình thống nhất nước nhà”?", "options": ["Đại hội đại biểu lần thứ II (2/1951)", "Đại hội đại biểu lần thứ III (9/1960)", "Đại hội đại biểu lần thứ IV (12/1976)", "Đại hội đại biểu lần thứ V (3/1982)"], "answer": 1}, {"n": 62, "q": "Ai là Chủ tịch đầu tiên của Mặt trận Dân tộc giải phóng miền Nam Việt Nam?", "options": ["Lê Duẩn", "Nguyễn Văn Linh", "Phạm Văn Đồng", "Nguyễn Hữu Thọ"], "answer": 3}, {"n": 63, "q": "Giai đoạn nào dưới đây, cách mạng miền Nam thực hiện đưa đấu tranh vũ trang phát triển lên song song với đấu tranh chính trị, tiến công địch trên cả ba vùng chiến lược: đô thị, nông thôn đồng bằng và nông thôn rùng núi?", "options": ["1954-1960", "1961-1965", "1965-1968", "1969-1973"], "answer": 1}, {"n": 64, "q": "Giai đoạn nào dưới đây, cuộc đấu tranh của nhân dân miền Nam chuyển từ khởi nghĩa từng phần sang chiến tranh cách mạng?", "options": ["1954-1960", "1961-1965", "1965-1968", "1969-1973"], "answer": 1}, {"n": 65, "q": "Hội nghị Ban Chấp hành Trung ương Đảng lần thứ 11 (3/1965) và lần thứ 12 (12/1965) đề ra khẩu hiệu chung của nhân dân cả nước là gì?", "options": ["Tất cả để đánh thắng giặc Mỹ xâm lược", "Vì miền Nam ruột thịt", "Bảo vệ miền Bắc", "Thóc không thiếu một cân, quân không thiếu một người"], "answer": 0}, {"n": 66, "q": "Trong thời kỳ kháng chiến chống Mỹ, cứu nước, “Ba sẵn sàng” là phong trào của lực lượng nào?", "options": ["Thanh niên", "Phụ nữ", "Công nhân", "Học sinh"], "answer": 0}, {"n": 67, "q": "Sau chiến thắng nào dưới đây, một cao trào đánh Mỹ, diệt ngụy được dấy lên mạnh mẽ khắp chiến trường miền Nam?", "options": ["Chiến thắng Ấp Bắc (1/1963)", "Chiến thắng Bình Giã (12/1964)", "Chiến thắng Vạn Tường (8/1965)", "Tổng tiến công và nổi dậy tết Mậu thân 1968"], "answer": 2}, {"n": 68, "q": "Nội dung nào dưới đây không đúng với ý nghĩa của cuộc Tổng tiến công và nổi dậy Tết Mậu Thân (1968)?", "options": ["Làm lung lay ý chí xâm lược của Mỹ", "Mỹ phải tuyên bố “phi Mỹ hóa” chiến tranh xâm lược", "Mỹ phải tuyên bố chấm dứt không điều kiện chiến tranh phá hoại miền Bắc", "Hiệp định Pari được ký kết"], "answer": 3}, {"n": 69, "q": "Cuộc chiến đấu nào của quân và dân miền Nam được đánh giá là một chủ trương táo bạo và sáng tạo của Đảng, đánh thẳng vào ý chí xâm lược của giới cầm quyền Mỹ?", "options": ["Trận chiến ở Núi Thành - Quảng Nam (1965)", "Trận chiến ở Vạn Tường - Quảng Ngãi (1965)", "Chiến dịch Đường 9 - Khe Sanh (1968)", "Tổng tiến công và nổi dậy Tết Mậu Thân (1968)"], "answer": 3}, {"n": 70, "q": "Chính phủ cách mạng lâm thời Cộng hòa miền Nam Việt Nam được thành lập vào thời gian nào?", "options": ["21/7/1954", "20/12/1960", "6/6/1969", "27/1/1973"], "answer": 2}, {"n": 71, "q": "Trận “Điện Biên Phủ trên không” đánh bại hoàn toàn cuộc chiến tranh phá hoại lần thứ 2 của Mỹ đối với miền Bắc diễn ra vào thời gian nào?", "options": ["Từ 18 đến 30/12/1960", "Từ 18 đến 30/12/1965", "Từ 18 đến 30/12/1972", "Từ 18 đến 30/12/1973"], "answer": 2}, {"n": 72, "q": "“Xương sống” của chiến lược “Việt Nam hóa chiến tranh” là:", "options": ["Ngụy quân", "Vũ khí", "Đô la", "Cố vấn quân sự Mỹ"], "answer": 0}, {"n": 73, "q": "Thắng lợi nào của quân dân miền Nam đã buộc Mỹ phải tuyên bố “Mỹ hóa” trở lại chiến tranh xâm lược?", "options": ["Cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân 1968", "Cuộc Tiến công chiến lược xuân hè năm 1972", "Thắng lợi trong trận “Điện Biên Phủ trên không” năm 1972", "Cuộc Tổng tiến công và nổi dậy Xuân 1975."], "answer": 1}, {"n": 74, "q": "Thắng lợi nào đã chuyển sự nghiệp cách mạng của nhân dân Việt Nam từ “đánh cho Mỹ cút” tiến lên “đánh cho ngụy nhào”?", "options": ["Tổng tiến công nổi dậy Tết Mậu Thân (1968)", "Cuộc chiến đấu 81 ngày đêm ở thành cổ Quảng Trị (1972)", "Trận Điện Biên Phủ trên không (1972)", "Hiệp định Paris về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam (1973)"], "answer": 3}, {"n": 75, "q": "Điều khoản nào của Hiệp định Pari năm 1973 có ý nghĩa quyết định đối với sự phát triển của cuộc kháng chiến chống Mỹ, cứu nước?", "options": ["Hai bên ngừng bắn và giữ nguyên vị trí ở miền Nam.", "Nhân dân miền Nam tự quyết định tương lai chính trị.", "Các bên thừa nhận thực tế ở miền Nam có hai chính quyền.", "Hoa Kỳ rút hết quân viễn chinh và quân các nước đồng minh"], "answer": 3, "manual": true}]}, "chuong3": {"title": "Chương 3", "questions": [{"n": 1, "q": "Hoàn cảnh lịch sử Việt Nam sau ngày 30/4/1975?", "options": ["Đất nước hoà bình độc lập", "Thống nhất", "Cả nước quá độ lên CNXH", "Tất cả các đáp án trên"], "answer": 3}, {"n": 2, "q": "Sau đại thắng mùa xuân năm 1975, Đảng CSVN xác định nhiệm vụ đầu tiên, bức thiết nhất là gì?", "options": ["Xây dựng kinh tế", "Thống nhất nước nhà về mặt nhà nước", "Phát triển văn hóa - xã hội", "Củng cố quốc phòng an ninh"], "answer": 1}, {"n": 3, "q": "Nhiệm vụ trọng tâm của Miền Bắc ngay sau năm 1975 là?", "options": ["Hàn gắn vết thương chiến tranh", "Khắc phục hậu quả chiến tranh, khôi phục và phát triển kinh tế, văn hóa", "Tiếp tục làm nhiệm vụ căn cứ địa của cách mạng cả nước", "Tiếp tục làm nghĩa vụ quốc tế với Lào và Campuchia Khó khăn cơ bản nhất của Việt Nam sau 1975 là gì?"], "answer": 1}, {"n": 4, "q": "", "options": ["Mù chữ và thất nghiệp chiếm tỷ lệ cao", "Phản động trong nước vẫn còn", "Nông nghiệp lạc hậu", "Hậu quả nặng nề của chiến tranh"], "answer": 3}, {"n": 5, "q": "Hội nghị Hiệp thương Chính trị của hai đoàn đại biểu Bắc- Nam đã họp vào thời gian nào dưới đây?", "options": ["05-06/11/1975", "25-27/10/1975", "15-21/11/1975", "24/6-03/7/1976"], "answer": 2}, {"n": 6, "q": "Hội nghị Hiệp thương Chính trị của hai đoàn đại biểu Bắc- Nam đã họp ở đâu?", "options": ["Sài Gòn", "Huế", "Hà Nội", "Quảng Trị"], "answer": 0}, {"n": 7, "q": "Cuộc tổng tuyển cử bầu Quốc hội chung của nước Việt Nam thống nhất được tiến hành vào thời gian nào dưới đây?", "options": ["27/10/1975", "21/11/1975", "03/01/1976", "25/04/1976"], "answer": 3}, {"n": 8, "q": "Hội nghị nào dưới đây được cho là Bước đột phá đầu tiên đổi mới kinh tế của Đảng ta?", "options": ["Hội nghị Trung ương 6 (8/1979)", "Hội nghị Trung ương 6 (7/1984)", "Hội nghị Trung ương 7 (12/1984)", "Hội nghị Trung ương 7 (7/1994)"], "answer": 0}, {"n": 9, "q": "Đại hội V (1982) đã coi lĩnh vực nào là mặt trận hàng đầu trong chặng đường đầu tiên thực hiện Công nghiệp hóa xã hội chủ nghĩa?", "options": ["Công nghiệp", "Nông nghiệp", "Xây dựng", "Dịch vụ"], "answer": 1}, {"n": 10, "q": "Đảng ta đã đưa ra chủ trương xóa bỏ cơ chế tập trung quan liêu hành chính bao cấp tại hội nghị nào dưới đây?", "options": ["Hội nghị Trung ương 6 (7/1984)", "Hội nghị Trung ương 7 (12/1984)", "Hội nghị Trung ương 8 (6/1985)", "Hội nghị Bộ Chính trị khóa V (8/1986)"], "answer": 2}, {"n": 11, "q": "Ba chương trình kinh tế lớn được Đại hội VI (1986) đặc biệt chú trọng là gì?", "options": ["Công nghiệp, nông nghiệp, dịch vụ", "Lương thực-thực phẩm, hàng tiêu dùng, hàng xuất khẩu", "Công nghiệp, dịch vụ, xây dựng", "Nông nghiệp, lâm nghiệp, ngư nghiệp"], "answer": 1}, {"n": 12, "q": "Đại hội nào được xem là Đại hội khởi xướng đường lối đổi mới toàn diện, đánh dấu bước phát triển mới trong thời kì quá độ lên chủ nghĩa xã hội?", "options": ["Đại hội Đại biểu toàn quốc lần thứ XIII (2016)", "Đại hội Đại biểu toàn quốc lần thứ X (2006)", "Đại hội Đại biểu toàn quốc lần thứ VIII (1996)", "Đại hội Đại biểu toàn quốc lần thứ VI (1986)"], "answer": 3}, {"n": 13, "q": "“Khoán 10” là tên gọi tắt của cụm từ nào dưới đây?", "options": ["Nghị quyết số 10 về “Đổi mới quản lý kinh tế nông nghiệp” (05/04/1988)", "Hội nghị Trung ương 2 về phân phối, lưu thông (09/04/1987)", "Quyết định số 217/HĐBT về quyền tự chủ của các doanh nghiệp (14/11/1987)", "Nghị quyết 05 về Đổi mới, phát triển kinh tế xã hội nông thôn (10/6/1993)"], "answer": 0}, {"n": 14, "q": "Cương lĩnh năm 1991 đã chỉ ra bao nhiêu đặc trưng cơ bản của xã hội xã hội chủ nghĩa ở Việt Nam?", "options": ["4 đặc trưng", "5 đặc trưng", "6 đặc trưng", "7 đặc trưng"], "answer": 2}, {"n": 15, "q": "Chủ đề của Đại hội đại biểu toàn quốc lần thứ VII (1991) là gì?", "options": ["Đại hội của Dân chủ - trí tuệ - đoàn kết - phồn vinh - hạnh phúc", "Đại hội của Dân chủ - kỷ cương - đổi mới - hạnh phúc - bền vững", "Đại hội của Đổi mới - trí tuệ - kỷ cương - giàu mạnh – văn minh", "Đại hội của Trí tuệ - đổi mới - dân chủ - kỷ cương - đoàn kết"], "answer": 3}, {"n": 16, "q": "Đại hội nào đã mở đầu cho thế kỉ XXI, cách mạng khoa học và công nghệ, kinh tế trí thức, toàn cầu hóa diễn ra mạnh mẽ?", "options": ["Đại hội Đại biểu toàn quốc lần thứ XIII (2016)", "Đại hội Đại biểu toàn quốc lần thứ IX (2001)", "Đại hội Đại biểu toàn quốc lần thứ X (2006)", "Đại hội Đại biểu toàn quốc lần thứ XI (2011)"], "answer": 1}, {"n": 17, "q": "Thành tố đầu tiên của chủ đề Đại hội X (2006) được xác định là gì?", "options": ["Nhiệm vụ then chốt là xây dựng, chỉnh đốn Đảng", "Phát huy sức mạnh toàn dân tộc", "Đẩy mạnh toàn diện công cuộc đổi mới", "Cho phép Đảng viên làm kinh tế tư nhân"], "answer": 0}, {"n": 18, "q": "Chiến lược bảo vệ tổ quốc trong tình hình mới được ban hành trong Hội nghị nào dưới đây?", "options": ["Hội nghị Trung ương 6 (7/1984)", "Hội nghị Trung ương 7 (12/1984)", "Hội nghị Bộ Chính trị khóa V (8/1986)", "Hội nghị Trung ương 8 (7/2003)"], "answer": 3}, {"n": 19, "q": "Chủ đề của Đại hội X (2006) được Đảng ta xác định là gì?", "options": ["Dân giàu, nước mạnh, xã hội công bằng, dân chủ, văn minh", "Nâng cao năng lực lãnh đạo và sức chiến đấu của Đảng, phát huy sức mạnh toàn dân tộc, đẩy mạnh toàn diện công cuộc đổi mới, sớm đưa nước ta ra khỏi tình trạng kém phát triển.", "Không ngừng đổi mới, xây dựng và hoàn thiện nền dân chủ xã hội chủ nghĩa, bảo đảm quyền lực thuộc về nhân dân.", "Đổi mới phải vì lợi ích của nhân dân, dựa vào nhân dân, xuất phát từ thực tiễn, nhạy bén với cái mới, phát huy vai trò và sự chủ động của nhân dân."], "answer": 1}, {"n": 20, "q": "Cương lĩnh năm 2011 đã chỉ ra bao nhiêu phương hướng cơ bản xây dựng chủ nghĩa xã hội ở nước ta?", "options": ["5", "6", "7", "8"], "answer": 3}, {"n": 21, "q": "Cương lĩnh năm 2011 đã xác định nhiệm vụ trung tâm về định hướng kinh tế là gì?", "options": ["Phát triển nông nghiệp", "Thực hiện công nghiệp hóa, hiện đại hóa đất nước", "Xây dựng nền kinh tế độc lập tự chủ", "Phát triển kinh tế"], "answer": 3}, {"n": 22, "q": "Yêu cầu xuyên suốt trong Chiến lược phát triển kinh tế- xã hội 2011-2020 được Đảng ta là gì?", "options": ["Phát triển nhanh gắn liền với phát triển bền vững", "Xây dựng nền kinh tế độc lập, tự chủ ngày càng cao", "Đổi mới căn bản và toàn diện nền giáo dục quốc dân", "Phát triển nguồn nhân lực gắn với khoa học, công nghệ"], "answer": 0}, {"n": 23, "q": "Chủ đề của Đại hội XII (2016) là gì?", "options": ["Tăng cường xây dựng Đảng trong sạch vững mạnh, phát huy sức mạnh toàn dân tộc, dân chủ xã hội chủ nghĩa.", "Đẩy mạnh toàn diện, đồng bộ công cuộc đổi mới, bảo vệ vững chắc tổ quốc, giữ vững môi trường hòa bình, ổn định", "Phấn đấu sớm đưa nước ta cơ bản trở thành nước công nghiệp theo hướng hiện đại.", "Cả a,b,c đều đúng."], "answer": 3}, {"n": 24, "q": "Quan điểm: “Xây dựng tổ chức bộ máy của toàn hệ thống chính trị tinh gọn, hoạt động hiệu lực, hiệu quả; đẩy mạnh đấu tranh phòng, chống tham nhũng, lãng phí, quan liêu” thuộc về nội dung nào của Đại hội XII (2016) dưới đây?", "options": ["Một số kinh nghiệm", "Mục tiêu, nhiệm vụ tổng quát", "Sáu nhiệm vụ trọng tâm", "Năm đặc trưng cơ bản"], "answer": 2}, {"n": 25, "q": "Đột phá chiến lược thứ ba được đề ra tại Đại hội XIII (2021) là gì?", "options": ["Hoàn thiện đồng bộ thể chế phát triển, trước hết là kinh tế thị trường định hướng xã hội chủ nghĩa.", "Xây dựng hệ thống kết cấu hạ tầng đồng bộ, hiện đại cả về kinh tế và xã hội", "Phát triển nguồn nhân lực, nhất là nguồn nhân lực chất lượng cao", "Hoàn thiện đồng bộ hệ thống pháp luật, cơ chế, chính sách nhằm phát huy quyền làm chủ của nhân dân."], "answer": 1}, {"n": 26, "q": "Đáp án nào dưới đây là đúng?", "options": ["ĐHĐB lần thứ VI của Đảng diễn ra vào tháng 12/1986 tại Hà Nội", "ĐHĐB lần thứ VI của Đảng diễn ra vào tháng 12/ 1996 tại Hà Nội", "ĐHĐB lần thứ VI của Đảng diễn ra vào tháng 12/2001 tại Hà Nội", "ĐHĐB lần thứ VI của Đảng diễn ra vào tháng 12/ 2006 tại Hà Nội"], "answer": 0}, {"n": 27, "q": "Tổng bí thư Trung ương Đảng khóa VII là ai?", "options": ["Hồ Chí Minh", "Nguyễn Văn Linh", "Đỗ Mười", "Lê Duẩn"], "answer": 2}, {"n": 28, "q": "Ai đã được bầu làm Thủ tướng Chính phủ tại kì họp thứ nhất Quốc hội nước Việt Nam thống nhất?", "options": ["Trường Chinh", "Phạm Văn Đồng", "Tôn Đức Thắng", "Nguyễn Hữu Thọ"], "answer": 1}, {"n": 29, "q": "Tại ĐH lần thứ VI (12-1986), Đảng khẳng định tăng cường tình hữu nghị và hợp tác toàn diện với nước nào?", "options": ["Trung Quốc", "Liên Xô", "Ấn Độ", "Hàn Quốc"], "answer": 1}, {"n": 30, "q": "Hội nghị nào của Đảng đã đưa ra quyết định xóa bỏ cơ chế tập trung quan liêu bao cấp, chuyển sang thực hiện hạch toán kinh doanh xã hội chủ nghĩa?", "options": ["Hội nghị Bộ Chính trị (4/1988)", "Hội nghị lần thứ 8 (6/1985)", "Hội nghị lần thứ 9 (12/1985)", "Hội nghị lần thứ 10 (5/1986)"], "answer": 1}, {"n": 31, "q": "Hội nghị Trung ương nào đã chính thức dùng khái niệm “hệ thống chính trị” thay cho khái niệm chuyên chính vô sản trước đó?", "options": ["HNTW 2 (4/1987)", "HNTW 5 (6/1985)", "HNTW 6 (3/1989)", "HNTW 8 (3/1990)"], "answer": 2}, {"n": 32, "q": "Đồng chí nào đã được bầu làm Tổng bí thư của Đại hội VI (12/1986)?", "options": ["Võ Nguyên Giáp", "Đỗ Mười", "Lê Duẩn", "Nguyễn Văn Linh"], "answer": 3}, {"n": 33, "q": "Đâu là bối cảnh diễn ra Đại hội lần thứ VI của Đảng (12/1986)?", "options": ["Khủng hoảng xã hội trầm trọng", "Đất nước mới vừa kết thúc chiến tranh", "Tình hình phát triển chậm, không đồng đều", "Chia cắt 2 miền Nam – Bắc"], "answer": 0}, {"n": 34, "q": "Chiến lược ổn định và phát triển kinh tế - xã hội đến năm 2000 (Đại hội VII) xác định mục tiêu tổng quát là gì?", "options": ["Bình ổn xã hội, phát triển đất nước, có nền công nghiệp hiện đại phát triển", "Phát triển nền kinh tế hàng hóa nhiều thành phần, đa dạng hình thức sở hữu", "Ra khỏi khủng hoảng, ổn định tình hình kinh tế-xã hội, phấn đấu vượt qua tình trạng nước nghèo và kém phát triển.", "Củng cố độc lập dân tộc và xây dựng chủ nghĩa xã hội ở nước ta là quá trình thực hiện dân giàu, nước mạnh, tiến lên hiện đại trong một xã hội nhân dân làm chủ, nhân ái."], "answer": 2}, {"n": 35, "q": "Quan điểm chỉ đạo của Chiến lược ổn định và phát triển kinh tế - xã hội đến năm 2000 (Đại hội VII) là gì?", "options": ["Phát triển kinh tế-xã hội theo con đường củng cố độc lập dân tộc và xây dựng chủ nghĩa xã hội ở nước ta là quá trình thực hiện dân giàu, nước mạnh, tiến lên hiện đại trong một xã hội nhân dân làm chủ, nhân ái.", "Bình ổn xã hội, phát triển đất nước, có nền công nghiệp hiện đại phát triển, có văn hóa, kỷ cương, xóa bỏ áp bức, bất công", "Phát triển nền kinh tế hàng hóa nhiều thành phần, đa dạng hình thức sở hữu, vận động theo cơ chế thị trường có sự quản lý của Nhà nước.", "Ra khỏi khủng hoảng, ổn định tình hình kinh tế-xã hội, phấn đấu vượt qua tình trạng nước nghèo và kém phát triển."], "answer": 0}, {"n": 36, "q": "Phương châm được xác định trong đường lối đổi mới tại Đại hội ĐBTQ lần thứ VI (12/1986) là gì?", "options": ["Đổi mới hay là chết", "Nhìn thẳng vào sự thật, đánh giá đúng sự thật, nói rõ sự thật", "Xác định Nông nghiệp là mặt trận hàng đầu", "Thực hiện Ba Chương trình kinh tế lớn"], "answer": 1}, {"n": 37, "q": "Những khuyết điểm, sai lầm được Đảng ta chỉ ra tại Đại hội VI (12/1986) là gì?", "options": ["Bệnh chủ quan, duy ý chí, lối suy nghĩ hành động giản đơn, nóng vội, chủ quan", "Sai lầm về chủ trương, chính sách, chỉ đạo chiến lược và tổ chức thực hiện", "Cả hai đáp án đều đúng", "Cả hai đáp án đều sai"], "answer": 2}, {"n": 38, "q": "Hạn chế của Đại hội lần thứ VI là gì?", "options": ["Chưa tìm ra được những giải pháp hiệu quả để tháo gỡ tình trạng rối ren trong phân phối, lưu thông", "Bệnh chủ quan, duy ý chí, lối suy nghĩ hành động giản đơn, nóng vội, chủ quan", "Sai lầm về chủ trương, chính sách, chỉ đạo chiến lược và tổ chức thực hiện", "Sự dao động về tư tưởng chính trị, giảm sút niềm tin vào con đường xã hội chủ nghĩa"], "answer": 0}, {"n": 39, "q": "Bước đột phá đầu tiên về đổi mới kinh tế của Đảng được đưa ra tại Hội nghị nào?", "options": ["HNTW 2 (4/1987)", "HNTW 6 (8/1979)", "HNTW 6 (3/1989)", "HNTW 8 (3/1990)"], "answer": 1}, {"n": 40, "q": "Nội dung của Bước đột phá đầu tiên về đổi mới kinh tế của Đảng là gì?", "options": ["Thực hiện 3 chương trình kinh tế lớn: Lương thực, thực phẩm- Hàng tiêu dùng- Hàng xuất khẩu", "Phát triển nông nghiệp, thủ công nghiệp và phân phối lưu thông", "Khắc phục những khuyết điểm, sai lầm trong quản lý kinh tế, cải tạo xã hội chủ nghĩa.", "Ưu tiên phát triển công nghiệp nặng, song song với công nghiệp nhẹ và nông nghiệp"], "answer": 2}, {"n": 41, "q": "Sự kiện nào đã diễn ra vào ngày 03/05/1975 tại biên giới Tây Nam?", "options": ["Việt Nam đưa quân tình nguyện sang hỗ trợ nhân dân Campuchia", "Việt Nam và Campuchia kí hiệp ước Hòa bình, hữu nghị và hợp tác", "Quân đội Campuchia tiến công và chiếm đóng biên giới Việt Nam", "Tập đoàn Pôn-Pốt cho quân đổ bộ và chiếm đóng đảo Thổ Chu và Phú Quốc của Việt Nam"], "answer": 3}, {"n": 42, "q": "Quân tình nguyện Việt Nam đã phối hợp và giúp đỡ Campuchia trong khoảng thời gian nào?", "options": ["Từ ngày 03/5/1975 đến ngày 26/12/1978", "Từ ngày 03/5/1975 đến ngày 07/01/1979", "Từ ngày 26/12/1978 đến ngày 07/01/1979", "Từ ngày 26/12/1978 đến ngày 18/02/1979"], "answer": 2}, {"n": 43, "q": "Hiếp ước hòa bình, hữu nghị và hợp tác giữa Việt Nam và Campuchia được kí vào thời gian nào?", "options": ["Ngày 07/01/1979", "Ngày 18/02/1979", "Ngày 26/12/1978", "Ngày 17/02/1979"], "answer": 1}, {"n": 44, "q": "Chiến tranh Biên giới phía Bắc giữa Việt- Trung (1979) bắt đầu bằng sự kiện nào?", "options": ["Ngày 17/2/1979 60 vạn quân Trung Quốc đồng loạt tấn công biên giới Việt Nam từ Lai Châu đến Quảng Ninh", "Ngày 17/2/1979 60 vạn quân Trung Quốc đồng loạt tấn công biên giới Việt Nam ở mặt trận Vị Xuyên, Hà Giang", "Trung Quốc rút các chuyên gia, cắt viện trợ cho Việt Nam.", "Trung Quốc ủng hộ Campuchia trong vấn đề phía Tây Nam."], "answer": 0}, {"n": 45, "q": "Trung Quốc đã tuyên bố rút quân trong Chiến tranh biên giới Việt- Trung (1979) vào thời gian nào?", "options": ["Ngày 18/02/1979", "Ngày 26/12/1978", "Ngày 17/02/1979", "Ngày 05/03/1979"], "answer": 3}, {"n": 46, "q": "Bước đột phá thứ hai về đổi mới kinh tế của Đảng được đưa ra tại Hội nghị nào?", "options": ["HNTW 6 (7/1984)", "HNTW 6 (8/1979)", "HNTW 8 (6/1985)", "HNTW 8 (3/1990)"], "answer": 2}, {"n": 47, "q": "Nội dung của Bước đột phá thứ hai về đổi mới kinh tế của Đảng là gì?", "options": ["Xóa bỏ cơ chế tập trung quan liêu hành chính bao cấp, lấy giá lương tiền là khâu đột phá để chuyển sang cơ chế hạch toán, kinh doanh xã hội chủ nghĩa", "Đẩy mạnh mua sắm nguồn hàng, quản lý chặt chẽ thị trường tự do, điều chỉnh giá cả", "Khắc phục những khuyết điểm, sai lầm trong quản lý kinh tế, cải tạo xã hội chủ nghĩa.", "Ưu tiên phát triển công nghiệp nặng, song song với công nghiệp nhẹ và nông nghiệp"], "answer": 0}, {"n": 48, "q": "Bước đột phá thứ ba về đổi mới kinh tế của Đảng được đưa ra tại Hội nghị nào?", "options": ["HNTW 6 (7/1984)", "HNTW 7 (12/1984)", "Hội nghị Bộ Chính trị khóa IV (8/1986)", "Hội nghị Bộ Chính trị khóa V (8/1986)"], "answer": 3}, {"n": 49, "q": "Nội dung của Bước đột phá thứ ba về đổi mới kinh tế của Đảng là gì?", "options": ["Về cơ cấu sản xuất, cải tạo xã hội chủ nghĩa, cơ cấu đầu tư", "Về cơ cấu sản xuất, cải tạo xã hội chủ nghĩa, cơ chế quản lý kinh tế", "Về cải tạo xã hội chủ nghĩa, cơ cấu đầu tư, điều chỉnh giá- lương- tiền", "Không có đáp án nào đúng"], "answer": 1}, {"n": 50, "q": "Chủ đề của Đại hội ĐBTQ lần thứ VII (1991) là gì?", "options": ["“Đại hội của trí tuệ - đổi mới - phát triển - dân chủ - kỷ cương - đoàn kết”", "“Đại hội của trí tuệ- phát triển- dân chủ- - kỷ cương - đoàn kết”", "“Đại hội của sáng tạo- phát triển- dân chủ- đoàn kết- kỷ cương”", "“Đại hội của sáng tạo- trí tuệ- phát triển- dân chủ- đoàn kết- kỷ cương”"], "answer": 0}, {"n": 51, "q": "Hoàn thành câu sau: Đại hội VII (1991) khẳng định: “Đảng lấy chủ nghĩa Mác- Lênin và tư tưởng Hồ Chí Minh làm…cho hành động, tiếp thu tinh hoa trí tuệ của dân tộc và của nhân loại…”", "options": ["Nền tảng vững chắc, cơ sở nền tảng", "Nền tảng vững chắc, cơ sở lý thuyết", "Tư tưởng dẫn đường chỉ lối", "Nền tảng tư tưởng, kim chỉ nam"], "answer": 3}, {"n": 52, "q": "Tổng kết 10 năm (1976-1986), Đảng chỉ ra nguyên nhân sâu xa và bao quát nhất dẫn đến khủng hoảng kinh tế-xã hội là gì?", "options": ["Sai lầm về chủ trương, chính sách, chỉ đạo chiến lược và tổ chức thực hiện", "Sai lầm trong cải tạo các thành phần kinh tế và cơ chế thị trường", "Thiên quá nhiều về công nghiệp nặng trong bố trí cơ cấu kinh tế", "Sai lầm trong xác định đưa Nông nghiệp làm mặt trận hàng đầu"], "answer": 0}, {"n": 53, "q": "Đại hội XIII của Đảng đã rút ra bài học kinh nghiệm nào cần được quán triệt sâu sắc sau 35 năm đổi mới đất nước?", "options": ["Trung với nước, hiếu với dân", "Cán bộ tự tu dưỡng,rèn luyện phẩm chất đạo đức cách mạng", "Dân là gốc", "Dân làm gốc"], "answer": 2}, {"n": 54, "q": "Đại hội ĐBTQ lần thứ mấy đã quyết định đổi tên Đảng Lao động Việt Nam thành Đảng Cộng sản Việt Nam?", "options": ["Đại hội lần thứ III (1960)", "Đại hội lần thứ IV (1976)", "Đại hội lần thứ V (1982)", "Đại hội lần thứ VI (1986)"], "answer": 1}, {"n": 55, "q": "Đại hội ĐBTQ lần thứ IV (1976) của Đảng đã xác định CMVN trong giai đoạn mới có mấy đặc điểm?", "options": ["3", "4", "5", "6"], "answer": 0}, {"n": 56, "q": "Đến ngày 20/9/1977, Việt Nam trở thành hội viên thứ bao nhiêu của Liên Hợp Quốc?", "options": ["110", "150", "149", "160"], "answer": 2}, {"n": 57, "q": "Chỉ thị 100 CT/TW của Ban Bí thư trung ương Đảng về khoán sản phẩm đến nhóm và người lao động trong hợp tác xã được ban hành năm nào?", "options": ["1980", "1981", "1988", "1989"], "answer": 1}, {"n": 58, "q": "Đại hội nào của Đảng được xem là Đại hội mở đầu thời kì đẩy mạnh công nghiệp hóa hiện đại hóa đất nước?", "options": ["Đại hội VI (1986)", "Đại hội VIII (1996)", "Đại hội X (2006)", "Đại hội XII (2016)"], "answer": 1}, {"n": 59, "q": "Chủ trương “sản xuất bung ra” được đưa ra tại Hội nghị nào của Đảng?", "options": ["Hội nghị lần thứ 5 (1978)", "HN lần thứ 6 (1979)", "HN lần thứ 7 (1980)", "HN lần thứ 8 (1980)"], "answer": 1}, {"n": 60, "q": "Khái niệm “hệ thống chính trị” được sử dụng từ khi nào ở Việt Nam?", "options": ["HNTW 2 (1987)", "HNTW 6 (1989)", "HNTW 7 (1989)", "HNTW 8 (1990)"], "answer": 1}, {"n": 61, "q": "Tổng bí thư được bầu tại Đại hội VI là ai?", "options": ["Lê Duẩn", "Trường Chinh", "Võ Nguyên Giáp", "Nguyễn Văn Linh"], "answer": 3}, {"n": 62, "q": "Cơ chế tập trung quan liêu bao cấp đã được Đảng dứt khoát xóa bỏ, thay bằng cơ chế hạch toán kinh doanh xã hội chủ nghĩa tại Hội nghị nào?", "options": ["HN Bộ Chính trị (1988)", "HN lần thứ 8 (1985)", "HN lần thứ 9 (1985)", "HN lần thứ 10 (1986)"], "answer": 1}, {"n": 63, "q": "Tại ĐH VI (1986), Đảng đã xác định mối quan hệ hợp tác toàn diện với quốc gia nào dưới đây?", "options": ["Liên Xô", "Trung Quốc", "Ấn Độ", "Mỹ"], "answer": 0}, {"n": 64, "q": "Hội nghị bất thường của Đảng ngày 14/7/1986 đã bầu đồng chí nào là Tổng bí thư?", "options": ["Tôn Đức Thắng", "Trường Chinh", "Nguyễn Văn Linh", "Lê Duẩn"], "answer": 1}, {"n": 65, "q": "Ai là chủ tịch nước đầu tiên của nước Việt Nam thống nhất?", "options": ["Nguyễn Hữu Thọ", "Nguyễn Lương Bằng", "Hồ Chí Minh", "Tôn Đức Thắng"], "answer": 3}, {"n": 66, "q": "Khủng hoảng kinh tế xã hội thời kì 10 năm trước đổi mới (1976-1986) có nguyên nhân chính là gì?", "options": ["Do chính sách quá thiên về ưu tiên công nghiệp nặng", "Do duy trì chế độ bao cấp quá lâu dẫn đên trì trệ", "Do sai lầm về chủ trương, chính sách, chỉ đạo chiến lược và tổ chức thực hiện", "Do sai lầm trong quá trình thực hiện Công nghiệp hóa - Hiện đại hóa đất nước"], "answer": 2}, {"n": 67, "q": "Tại ĐH VII (1991), Chiến lược phát triển kinh tế xã hội đến năm 2000 đã xác định mục tiêu, động lực chính cho sự phát triển ở Việt Nam là gì?", "options": ["Lợi ích của nhân dân", "Con người", "Sự hùng cường của đất nước", "Đại đoàn kết toàn dân tộc"], "answer": 1}, {"n": 68, "q": "Bước đột phá thứ hai trong quá trình đổi mới kinh tế của Đảng (HNTW8, 6/1985) có nội dung chính là gì?", "options": ["Sản xuất đủ tiêu dùng và tích lũy", "Thực hiện 3 chương trình kinh tế lớn: Lương thực-thực phẩm, hàng tiêu dùng và hàng xuất khẩu", "Nhà nước thực hiện bao cấp đối với nền kinh tế", "Chủ trương xóa bỏ cơ chế tập trung quan liêu bao cấp trong giá và lương"], "answer": 3}, {"n": 69, "q": "Mục tiêu tổng quát bao trùm trong những năm còn lại của chặng đường đầu tiên được xác định tại ĐH VI là gì?", "options": ["Thực hiện Dân giàu, nước mạnh, công bằng, dân chủ, văn minh", "Xây dựng nền kinh tế thị trường định hướng xã hội chủ nghĩa", "Sản xuất đủ tiêu dùng và tiến lên chủ nghĩa xã hội không kinh qua chủ nghĩa tư bản", "Thực hiện 3 chương trình kinh tế lớn: Lương thực-thực phẩm, hàng tiêu dùng và hàng xuất khẩu"], "answer": 3}, {"n": 70, "q": "“Đảng lấy chủ nghĩa Mác- Lenin, Tư tưởng Hồ Chí Minh làm nền tảng tư tưởng và kim chỉ nam cho hành động”. Khẳng định này được đưa ra tại ĐH nào của Đảng?", "options": ["ĐHĐBTQ lần thứ 6 (1986)", "ĐHĐBTQ lần thứ 7 (1991)", "ĐHĐBTQ lần thứ 8 (1996)", "ĐHĐBTQ lần thứ 9 (2001)"], "answer": 1}, {"n": 71, "q": "Động lực chủ yếu để phát triển đất nước được đề ra tại ĐH IX (2001) là gì?", "options": ["Đấu tranh giai cấp", "Đại đoàn kết toàn dân", "Con người", "Tài nguyên thiên nhiên"], "answer": 1}, {"n": 72, "q": "Chiến lược phát triển kinh tế xã hội 2001-2010 có mục tiêu tổng quát là gì?", "options": ["Dân giàu, nước mạnh, công bằng, dân chủ, văn minh", "Phấn đấu đến giữa thế kỉ XXI, nước ta trở thành nước phát triển, theo định hướng xã hội chủ nghĩa", "Có nền kinh tế phát triển cao, chế độ công hữu về tư liệu sản xuất", "Đưa nước ta ra khỏi tình trạng kém phát triển, tạo nền tảng đến năm 2020, nước ta cơ bản trở thành một nước công nghiệp theo hướng hiện đại"], "answer": 3}, {"n": 73, "q": "Đâu là nguyên nhân khách quan của những hạn chế của Việt Nam sau 35 năm đổi mới đất nước?", "options": ["Do sự chuyển biến của thế giới VUCA", "Do tình hình thế giới tác động đến Việt Nam", "Do đại dịch Covid-19 diễn ra với nhiều hậu quả nghiệm trọng đến đời sống kinh tế xã hội", "Do đổi mới là một sự nghiệp to lớn, toàn diện, lâu dài, rất khó khăn, phức tạp, chưa có tiền lệ trong lịch sử"], "answer": 3}, {"n": 74, "q": "Quan điểm chỉ đạo của Đảng trong ĐH ĐBTQ lần thứ XIII khẳng định vai trò của khối đại đoàn kết dân tộc là …?", "options": ["Bảo đảo cao nhất lợi ích quốc gia - dân tộc trên cơ sở các nguyên tắc cơ bản của Hiến chương Liên hợp quốc và luật pháp quốc tế", "Kiên định và vận dụng, phát triển sáng tạo CN Mác - Lênin, Tư tưởng Hồ Chí Minh", "Khơi dậy mạnh mẽ tinh thần yêu nước, ý chí tự cường dân tộc sức mạnh đại đoàn kết toàn dân tộc và khát vọng phát triển đất nước phồn vinh hạnh phúc", "Tăng cường xây dựng chỉnh đốn Đảng, phát huy bản chất giai cấp công nhân của Đảng"], "answer": 2}, {"n": 75, "q": "Hiện tượng ‘xé rào” bù giá vào lương là hiện tượng diễn ra trong ngành gì?", "options": ["Nông nghiệp", "Công nghiệp", "Dịch vụ", "Công nghiệp và dịch vụ"], "answer": 1}]}};
+const DAIHOI = [["Thời gian, địa điểm", "Đại hội", "Điểm nhấn/ nội dung nổi bật"], ["1930, Hồng Kông, (Trung Quốc)", "Hội nghị thành lập Đảng", "- Trước yêu cầu cấp bách của phong trào cách mạng trong nước, với tư cách là phái viên của Quốc tế Cộng sản, Nguyễn Ái Quốc đến Hồng Kông (Trung Quốc) triệu tập đại biểu của các tổ chức cộng sản ở Việt Nam hợp nhất thành một đảng duy nhất – Đảng Cộng sản Việt Nam.\n- Hội nghị đã thông qua các văn kiện do NAQ soạn thảo: Chánh cương vắn tắt của Đảng, Sách lược vắn tắt của Đảng, Chương trình tóm tắt của Đảng, Điều lệ vắt tắt của Đảng. Trong đó, Chánh cương vắt tắt của Đảng, Sách lược vắn tắt của Đảng là Cương lĩnh chính trị đầu tiên của Đảng Cộng sản Việt Nam."], ["3-1935, Ma Cao (Trung Quốc)", "I\n(1935-1951)", "- ĐH nêu ra 3 nhiệm vụ trước mắt: 1. Củng cố phát triển Đảng; 2. Đẩy mạnh cuộc vận động quần chúng; 3. Mở rộng tuyên truyền chống đế quốc, chống chiến tranh, ủng hộ Liên xô và CM Trung Quốc. ĐH bầu Lê Hồng Phong làm TBT của Đảng.\n- Ý nghĩa: Đại hội đánh dấu Đảng được phục hồi về tổ chức."], ["2-1951, Chiêm Hóa, Tuyên Quang", "II\n(1951-1960)", "- ĐH quyết định tách Đảng Cộng sản Đông Dương làm 3 đảng. Ở VN, Đảng ra hoạt động công khai lấy tên là Đảng Lao động Việt Nam; Thông qua Chính cương Đảng Lao động Việt Nam do Trường Chinh soạn thảo. ĐH bầu Trường Chinh làm TBT của Đảng.\n- Ý nghĩa: Đánh dấu Đảng đã hoàn chỉnh về đường lối CMDTDCND. Là Đại hội kháng chiến, kiến quốc."], ["9-1960, Hà Nội", "III\n(1960-1976)", "- ĐH đề ra và thực hiện đồng thời hai nhiệm vụ chiến lược CM: CMXHCN ở miền Bắc và CMDTDCND ở miền Nam.\n- Về đường lối xây dựng CNXH ở miền Bắc: ĐH xác định CNH là nhiệm vụ trung tâm trong suốt TKQĐ lên CNXH; ưu tiên phát triển công nghiệp nặng một cách hợp lý. Phương châm là: tiến nhanh, tiến mạnh, tiến vữa chắc lên CNXH. ĐH bầu Lê Duẩn làm TBT của Đảng.\n- Ý nghĩa: thể hiện bản lĩnh độc lập, tự chủ, sáng tạo của Đảng trong việc giải quyết vấn đề không có tiền lệ của lịch sử."], ["12-1976, Hà Nội", "IV\n(1976-1982)", "- Tổng kết cuộc kháng chiến chống Mỹ, cứu nước.\n- ĐH nêu ra 3 đặc điểm của CMVN khi bước vào thời kỳ quá độ: 1. Từ một nền kinh tế sản xuất nhỏ còn phổ biến tiến thẳng lên CNXH, bỏ qua giai đoạn phát triển TBCN; 2. Đất nước hòa bình, thống nhất; 3. Đất nước quá độ đi lên CNXH trong bối cảnh quốc tế vừa có thuận lợi, vừa khó khăn. Từ đó, ĐH khẳng định VN có đầy đủ điều kiện đi lên và xây dựng thành công CNXH.\n- ĐH đề Kế hoạch nhà nước 5 năm (1976-1980). Xác định đường lối công nghiệp hóa: ưu tiên phát triển công nghiệp nặng một cách hợp lý.\n- ĐH bầu bầu Lê Duẩn làm TBT của Đảng.\n- Ý nghĩa: ĐH toàn thắng của sự nghiệp giải phóng dân tộc, thống nhất Tổ quốc, khẳng định và xác định đưa cả nước tiến lên CNXH."], ["3-1982, Hà Nội", "V\n(1982-1986)", "- ĐH nhận định nước ta đang ở trong chặng đường đầu tiên của TKQĐ lên CNXH.\n- Xác định CMVN có 2 nhiệm vụ chiến lược: xây dựng thành công CNXH và bảo vệ vững chắc Tổ quốc Việt Nam XHCN.\n- Về công nghiệp hóa: tập trung phát triển nông nghiệp, lấy nông nghiệp là mặt trận hàng đầu.\n- ĐH bầu Lê Duẩn làm TBT của Đảng."], ["12-1986, Hà Nội", "VI\n(1986-1991)", "- Đại hội đã nhìn thẳng vào sự thật, đánh giá đúng sự thật, nói rõ sự thật, nghiêm túc kiểm điểm, chỉ rõ những sai lầm khuyết điểm của Đảng trong thời kỳ 1975-1985.\n- Đổi mới quản lý kinh tế, xóa bỏ cơ chế kế hoạch hóa tập trung bao cấp, chuyển sang nền kinh tế hàng hóa nhiều thành phần.\n- Tập trung thực hiện 3 chương trình kinh tế lớn: Lương thực, thực phẩm – Hàng tiêu dùng – Hàng xuất khẩu.\n- ĐH bầu Nguyễn Văn Linh làm TBT của Đảng."], ["6-1991, Hà Nội", "VII\n(1991-1996)", "- ĐH thông qua Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên CNXH (Cương lĩnh 1991).\n- Lần đầu Đảng giương cao ngọn cờ tư tưởng Hồ Chí Minh, “Đảng Cộng sản Việt Nam lấy chủ nghĩa Mác-Lênin và tư tưởng Hồ Chí Minh làm nền tảng tư tưởng, kim chỉ nam cho mọi hành động”.\n- Thông qua kế hoạch ổn định, phát triển đất nước đến năm 2000.\n- Về đối ngoại, Đại hội khẳng định: “Việt Nam muốn là bạn với tất cả các nước trong cộng đồng thế giới, phấn đấu vì hòa bình, độc lập và phát triển”.\n- ĐH bầu Đỗ Mười làm TBT của Đảng."], ["6-1996, Hà Nội", "VIII\n(1996-2001)", "- Tổng kết 10 năm đổi mới (1986-1996), nhận định nước ta đã thoát khỏi cuộc khủng hoảng kinh tế - XH, những nhiệm vụ đề ra trong chặng đường đầu tiên của TKQĐ đã cơ bản hoàn thành và cho phép chuyển qua thời kỳ mới, thời kỳ đẩy mạnh công nghiệp hóa, hiện đại hóa đất nước. ĐH nêu lên 6 quan điểm về CNH, HĐH đất nước.\n- ĐH bầu Lê Khả Phiêu làm TBT của Đảng."], ["4-2001, Hà Nội", "IX\n(2001-2006)", "- Khẳng định mô hình kinh tế tổng quát ở nước ta là nền KT thị trường định hướng xã hội chủ nghĩa.\n- Con đường phát triển quá độ ở nước lên CNXH là bỏ qua chế TBCN, tức là bỏ qua việc lập xác lập vị trí thống trị của quan hệ sản xuất và kiến trúc thượng tầng TBCN.\n- Xác định động lực để phát triển đất nước là đại đoàn kết toàn dân tộc trên cơ sở liên minh công nhân, nông dân, trí thức do Đảng lãnh đạo.\n- Đề ra chiến lược KT - XH (2001-2010).\n- Về đối ngoại, ĐH khẳng định: “Việt Nam sẵn sàng là bạn, là đối tác tin cậy của các nước trong cộng đồng quốc tế”\n- ĐH bầu Nông Đức Mạnh làm TBT của Đảng."], ["4-2006, Hà Nội", "X\n(2006-2011)", "- Tổng kết 20 năm đổi mới (1986-2006)\n- Bổ sung thêm 2 đặc trưng của XH XHCN mà nhân dân ta đang xây dựng: Dân giàu, nước mạnh, công bằng, dân chủ, văn minh; có Nhà nước pháp quyền xã hội chủ nghĩa.\n- Cho phép đảng viên được làm KT tư nhân, kể cả TBTN.\n- Xác định xây dựng, chỉnh đốn Đảng là nhiệm vụ then chốt.\n- Xác định mục tiêu: đến năm 2020 nước ta cơ bản trở thành một nước công nghiệp theo hướng điện đại.\n- ĐH bầu Nông Đức Mạnh làm TBT của Đảng."], ["1-2011, Hà Nội", "XI\n(2011-2016)", "- Thông qua Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên CNXH (bổ sung, phát triển năm 2011).\n- Thông qua chiến lược phát triển KT – XH (2011-2020).\n- Xác định 3 đột phá chiến lược: Hoàn thiện thể chế KT TTĐH XHCN; phát triển nguồn nhân lực, nhất là nguồn nhân lực chất lượng cao; xây dựng hệ thống kết cấu hạ tầng đồng bộ.\n- Xác định 8 mối quan hệ lớn cần phải giải quyết tốt trong…\n- Về đối ngoại, ĐH khẳng định: “Việt Nam là bạn, đối tác tin cậy và thành viên có trách nhiệm trong cộng đồng quốc tế…”.\n- ĐH bầu Nguyễn Phú Trọng làm TBT của Đảng."], ["1-2016, Hà Nội", "XII\n(2016-2021)", "- Tổng kết 30 năm đổi mới (1986-2016).\n- Điều chỉnh lại mục tiêu công nghiệp hóa: sớm đưa nước ta cơ bản trở thành một nước công nghiệp theo hướng điện đại\n- 3 đột phá chiến lược, 6 nhiệm vụ trọng tâm.\n- ĐH bầu Nguyễn Phú Trong làm TBT của Đảng."], ["1-2021, Hà Nội", "XIII\n(2021-2026)", "- Tổng kết 35 năm đổi mới (1986-2020), 30 năm thực hiện Cương lĩnh (1991-2021), đánh giá: “Đất nước ta chưa bao giờ có được cơ đồ, tiềm lực, vị thế và uy tín quốc tế như ngày nay”.\n- Xác định mục tiêu, tầm nhìn:\n+ Đến năm 2025, kỷ niệm 50 năm giải phóng miền Nam, thống nhất đất nước: Là nước đang phát triển, có công nghiệp theo hướng hiện đại, vượt qua mức thu nhập trung bình thấp.\n+ Đến năm 2030, kỷ niệm 100 năm thành lập Đảng: Là nước đang phát triển, có công nghiệp hiện đại, có thu nhập trung bình cao.\n+ Đến năm 2045, kỷ niệm 100 năm thành lập nước Việt Nam Dân chủ Cộng hòa, nay là nước Cộng hòa Xã hội Chủ nghĩa Việt Nam: Trở thành nước phát triển, thu nhập cao\nXác định 3 đột phát chiến lược, 6 nhiệm vụ trọng tâm, 8 phương hướng, 10 mối quan hệ lớn cần giải quyết tốt…\n- Thông qua chiến lược phát triển kinh tế – XH (2021-2030).\n- ĐH bầu Nguyễn Phú Trọng làm TBT của Đảng."]];
+const SETS = [
+  {id:"chuong2-1", title:"Chương 2 (phần I)", desc:"65 câu · 1945–1954"},
+  {id:"chuong2-2", title:"Chương 2 (phần II)", desc:"75 câu · 1954–1975"},
+  {id:"chuong3", title:"Chương 3", desc:"75 câu · 1975–nay"},
+  {id:"all", title:"Trộn tất cả", desc:"215 câu xáo trộn"},
+];
+const LETTERS = ["A","B","C","D"];
+const app = document.getElementById("app");
+
+/* ---------- storage (lưu trên trình duyệt) ---------- */
+const LS = {wrong:"lsd_wrong_v1", history:"lsd_history_v1", best:"lsd_best_v1", sound:"lsd_sound_v1"};
+let storageOK = true;
+function lsGet(k, dflt){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : dflt; }catch(e){ storageOK=false; return dflt; } }
+function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){ storageOK=false; } }
+let wrongRefs = lsGet(LS.wrong, []);          // [{set,n}]
+let history = lsGet(LS.history, []);          // attempts, mới nhất trước, tối đa 20
+let best = lsGet(LS.best, {});                // {setId: điểm}
+let soundOn = lsGet(LS.sound, true);
+function saveAll(){ lsSet(LS.wrong, wrongRefs); lsSet(LS.history, history); lsSet(LS.best, best); }
+function refKey(r){ return r.set + "#" + r.n; }
+function findQuestion(set, n){ const s = DATA[set]; if(!s) return null; return s.questions.find(q => q.n === n) || null; }
+
+/* ---------- âm thanh WebAudio ---------- */
+let audioCtx = null;
+function ac(){ if(!audioCtx){ try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){} }
+  if(audioCtx && audioCtx.state === "suspended") audioCtx.resume(); return audioCtx; }
+function tone(freq, t0, dur, type, vol){
+  const ctx = ac(); if(!ctx || !soundOn) return;
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type || "sine"; o.frequency.value = freq;
+  g.gain.setValueAtTime(vol || .18, ctx.currentTime + t0);
+  g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + t0 + dur);
+  o.connect(g).connect(ctx.destination); o.start(ctx.currentTime + t0); o.stop(ctx.currentTime + t0 + dur);
+}
+function sndCorrect(streak){
+  const base = 660 + Math.min(streak, 8) * 40;
+  tone(base, 0, .16, "sine", .2); tone(base * 1.25, .09, .16, "sine", .2); tone(base * 1.5, .18, .28, "sine", .22);
+  if(streak >= 3){ tone(base * 2, .27, .35, "triangle", .2); }
+}
+function sndWrong(){ tone(180, 0, .25, "sawtooth", .12); tone(140, .12, .3, "sawtooth", .12); }
+function sndFanfare(){ [523,659,784,1047,784,1047].forEach((f,i)=>tone(f, i*.13, .3, "triangle", .2)); }
+function sndFlip(){ tone(880, 0, .08, "sine", .08); }
+const soundBtn = document.getElementById("soundBtn");
+function renderSoundBtn(){ soundBtn.textContent = soundOn ? "🔊" : "🔇"; }
+soundBtn.addEventListener("click", ()=>{ soundOn = !soundOn; lsSet(LS.sound, soundOn); renderSoundBtn(); if(soundOn) sndFlip(); });
+renderSoundBtn();
+
+/* ---------- tiện ích ---------- */
+function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+function shuffle(a){ const x = a.slice(); for(let i=x.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [x[i],x[j]]=[x[j],x[i]]; } return x; }
+function fmtTime(ts){ const d = new Date(ts); return d.toLocaleString("vi-VN",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"}); }
+function confetti(){
+  const c = document.getElementById("confetti"), ctx = c.getContext("2d");
+  c.width = innerWidth; c.height = innerHeight;
+  const colors = ["#6c3fd4","#8b5cf6","#1faa59","#e8a13a","#e23b3b","#2f6fed"];
+  const parts = Array.from({length:130}, ()=>({x:Math.random()*c.width, y:-20-Math.random()*c.height*.4,
+    w:6+Math.random()*7, h:8+Math.random()*8, vy:2.4+Math.random()*3, vx:-1.6+Math.random()*3.2,
+    rot:Math.random()*Math.PI, vr:-.12+Math.random()*.24, col:colors[Math.floor(Math.random()*colors.length)]}));
+  const t0 = performance.now();
+  (function frame(t){
+    ctx.clearRect(0,0,c.width,c.height);
+    parts.forEach(p=>{ p.y+=p.vy; p.x+=p.vx; p.rot+=p.vr;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.fillStyle=p.col; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore(); });
+    if(t - t0 < 2600) requestAnimationFrame(frame); else ctx.clearRect(0,0,c.width,c.height);
+  })(t0);
+}
+function keepOrderOptions(q){ return /tất cả|cả hai|cả a|đều đúng/i.test(q.options.join(" ")); }
+
+/* ---------- màn hình chính ---------- */
+function showHome(){
+  app.textContent = "";
+  const card = el("div","card");
+  card.appendChild(el("div","t","Chọn bộ câu hỏi để chơi"));
+  card.firstChild.style.cssText = "font-size:17px;font-weight:800;margin-bottom:12px";
+  SETS.forEach(s=>{
+    const b = el("button","setbtn");
+    b.appendChild(el("div","t",s.title));
+    b.appendChild(el("div","d",s.desc));
+    if(best[s.id] != null) b.appendChild(el("div","best","🏆 Điểm cao nhất: " + best[s.id]));
+    b.addEventListener("click", ()=>startQuiz(s.id));
+    card.appendChild(b);
+  });
+  const wrongBtn = el("button","setbtn");
+  wrongBtn.appendChild(el("div","t","Ôn câu sai (" + wrongRefs.length + " câu)"));
+  wrongBtn.appendChild(el("div","d", wrongRefs.length ? "Làm lại các câu đã trả lời sai, đúng thì gỡ khỏi danh sách" : "Chưa có câu sai nào — chơi một lượt trước nhé"));
+  wrongBtn.disabled = !wrongRefs.length;
+  wrongBtn.addEventListener("click", ()=>startQuiz("wrong"));
+  card.appendChild(wrongBtn);
+  app.appendChild(card);
+
+  const grid = el("div","grid2");
+  const studyBtn = el("button","bigbtn secondary","📖 Học đáp án");
+  studyBtn.addEventListener("click", showStudyMenu);
+  const histBtn = el("button","bigbtn secondary","🕘 Bài đã làm (" + history.length + ")");
+  histBtn.addEventListener("click", showHistory);
+  const dhBtn = el("button","bigbtn secondary","🏛 Bảng Đại hội I–XIII");
+  dhBtn.addEventListener("click", showDaiHoi);
+  grid.append(studyBtn, histBtn, dhBtn);
+  app.appendChild(grid);
+
+  const note = el("p","muted", storageOK
+    ? "Kết quả bài làm, câu sai và điểm cao được lưu ngay trên trình duyệt này — thoát ra vào lại vẫn còn. Đổi thiết bị/trình duyệt khác sẽ là dữ liệu riêng."
+    : "Trình duyệt đang chặn lưu trữ nên kết quả chỉ giữ trong lần mở trang này.");
+  note.style.marginTop = "14px";
+  app.appendChild(note);
+}
+
+/* ---------- chơi trắc nghiệm ---------- */
+let quiz = null;
+function buildPool(setId){
+  let pool = [];
+  if(setId === "all"){
+    Object.keys(DATA).forEach(set => DATA[set].questions.forEach(q => pool.push({set, q})));
+  } else if(setId === "wrong"){
+    wrongRefs.forEach(r => { const q = findQuestion(r.set, r.n); if(q) pool.push({set:r.set, q}); });
+  } else {
+    DATA[setId].questions.forEach(q => pool.push({set:setId, q}));
+  }
+  return shuffle(pool);
+}
+function setTitle(setId){
+  if(setId === "wrong") return "Ôn câu sai";
+  const s = SETS.find(x=>x.id===setId); return s ? s.title : setId;
+}
+function startQuiz(setId){
+  const pool = buildPool(setId);
+  if(!pool.length){ showHome(); return; }
+  quiz = {setId, pool, idx:0, score:0, streak:0, bestStreak:0, correctCount:0, answers:[], answered:false};
+  renderQuestion();
+}
+function renderQuestion(){
+  const {pool, idx} = quiz;
+  const item = pool[idx], q = item.q;
+  quiz.answered = false;
+  app.textContent = "";
+  const meta = el("div","meta");
+  meta.appendChild(el("span","pill", setTitle(quiz.setId) + " · Câu " + (idx+1) + "/" + pool.length));
+  meta.appendChild(el("span","pill", "⭐ " + quiz.score));
+  meta.appendChild(el("span","pill", "🔥 " + quiz.streak));
+  meta.appendChild(el("span","pill", "✓ " + quiz.correctCount + " · ✗ " + (idx - quiz.correctCount)));
+  app.appendChild(meta);
+  const prog = el("div","progress"); const bar = el("div"); bar.style.width = (idx/pool.length*100) + "%";
+  prog.appendChild(bar); app.appendChild(prog);
+
+  const card = el("div","card");
+  card.appendChild(el("div","muted", DATA[item.set].title + " · Câu gốc số " + q.n));
+  card.appendChild(el("div","qtext", q.q));
+  const order = keepOrderOptions(q) ? [0,1,2,3] : shuffle([0,1,2,3]);
+  quiz.currentOrder = order;
+  const ansWrap = el("div");
+  order.forEach((optIdx, pos)=>{
+    const b = el("button","ans");
+    b.appendChild(el("span","letter", LETTERS[pos]));
+    b.appendChild(document.createTextNode(q.options[optIdx]));
+    b.dataset.opt = optIdx;
+    b.addEventListener("click", ()=>answer(b, optIdx, ansWrap, card));
+    ansWrap.appendChild(b);
+  });
+  card.appendChild(ansWrap);
+  const fb = el("div","feedback"); fb.id = "feedback"; card.appendChild(fb);
+  const nextBtn = el("button","bigbtn hidden", idx === pool.length - 1 ? "Xem kết quả" : "Câu tiếp theo →");
+  nextBtn.id = "nextBtn";
+  nextBtn.addEventListener("click", ()=>{
+    if(quiz.idx === quiz.pool.length - 1) finishQuiz();
+    else { quiz.idx++; renderQuestion(); window.scrollTo({top:0}); }
+  });
+  card.appendChild(nextBtn);
+  app.appendChild(card);
+  const quit = el("button","danger","Thoát lượt chơi (không lưu kết quả)");
+  quit.addEventListener("click", showHome);
+  app.appendChild(quit);
+}
+function answer(btn, optIdx, ansWrap, card){
+  if(quiz.answered) return;
+  quiz.answered = true;
+  const item = quiz.pool[quiz.idx], q = item.q;
+  const isCorrect = optIdx === q.answer;
+  [...ansWrap.children].forEach(b=>{
+    b.disabled = true;
+    const oi = Number(b.dataset.opt);
+    if(oi === q.answer){ b.classList.add("correct"); b.appendChild(document.createTextNode(" ✓")); }
+    else if(b === btn){ b.classList.add("wrong","shake"); b.appendChild(document.createTextNode(" ✗")); }
+    else b.classList.add("dim");
+  });
+  const fb = card.querySelector("#feedback");
+  if(isCorrect){
+    quiz.streak++; quiz.bestStreak = Math.max(quiz.bestStreak, quiz.streak);
+    const gain = 100 + (quiz.streak >= 3 ? (quiz.streak - 2) * 10 : 0);
+    quiz.score += gain; quiz.correctCount++;
+    btn.classList.add("pop");
+    fb.className = "feedback ok";
+    fb.textContent = "Đúng rồi! +" + gain + " điểm" + (quiz.streak >= 3 ? " · Chuỗi " + quiz.streak + " 🔥" : "");
+    sndCorrect(quiz.streak);
+    if(quiz.setId === "wrong"){
+      wrongRefs = wrongRefs.filter(r => refKey(r) !== refKey({set:item.set, n:q.n}));
+      saveAll();
+    }
+  } else {
+    quiz.streak = 0;
+    fb.className = "feedback bad";
+    fb.textContent = "Chưa đúng — đáp án đúng là: " + q.options[q.answer];
+    sndWrong();
+    if(!wrongRefs.some(r => refKey(r) === refKey({set:item.set, n:q.n}))){
+      wrongRefs.push({set:item.set, n:q.n}); saveAll();
+    }
+  }
+  quiz.answers.push({set:item.set, n:q.n, q:q.q, options:q.options, chosen:optIdx, answer:q.answer, correct:isCorrect});
+  card.querySelector("#nextBtn").classList.remove("hidden");
+}
+function finishQuiz(){
+  const total = quiz.pool.length;
+  const attempt = {setId:quiz.setId, title:setTitle(quiz.setId), ts:Date.now(),
+    score:quiz.score, correct:quiz.correctCount, total, bestStreak:quiz.bestStreak, answers:quiz.answers};
+  history.unshift(attempt); history = history.slice(0, 20);
+  if(quiz.setId !== "wrong" && (best[quiz.setId] == null || quiz.score > best[quiz.setId])) best[quiz.setId] = quiz.score;
+  saveAll();
+  sndFanfare(); confetti();
+  showResult(attempt);
+}
+function reviewList(answers, filter){
+  const wrap = el("div");
+  answers.forEach((a,i)=>{
+    if(filter === "wrong" && a.correct) return;
+    if(filter === "right" && !a.correct) return;
+    const item = el("div","review-item");
+    item.appendChild(el("span","tag " + (a.correct ? "ok" : "bad"), a.correct ? "✓ Đúng" : "✗ Sai"));
+    item.appendChild(el("div","rq", (i+1) + ". " + a.q));
+    const ra = el("div","ra");
+    ra.appendChild(el("div", null, "Bạn chọn: " + a.options[a.chosen]));
+    if(!a.correct) ra.appendChild(el("div", null, "Đáp án đúng: " + a.options[a.answer]));
+    item.appendChild(ra);
+    wrap.appendChild(item);
+  });
+  if(!wrap.children.length) wrap.appendChild(el("p","muted","Không có câu nào trong mục này."));
+  return wrap;
+}
+function showResult(attempt){
+  app.textContent = "";
+  const card = el("div","card center");
+  card.appendChild(el("div","muted", attempt.title + " · " + fmtTime(attempt.ts)));
+  card.appendChild(el("div","score-big", attempt.score + " điểm"));
+  const pct = attempt.total ? Math.round(attempt.correct/attempt.total*100) : 0;
+  card.appendChild(el("div", null, "Đúng " + attempt.correct + "/" + attempt.total + " câu (" + pct + "%) · Chuỗi dài nhất 🔥" + attempt.bestStreak));
+  app.appendChild(card);
+
+  const row = el("div","row");
+  const again = el("button","bigbtn","Chơi lại bộ này");
+  again.addEventListener("click", ()=>startQuiz(attempt.setId));
+  const home = el("button","bigbtn secondary","Về trang chủ");
+  home.addEventListener("click", showHome);
+  row.append(again, home); app.appendChild(row);
+  if(wrongRefs.length){
+    const rw = el("button","bigbtn secondary","Ôn câu sai (" + wrongRefs.length + " câu)");
+    rw.style.marginTop = "10px";
+    rw.addEventListener("click", ()=>startQuiz("wrong"));
+    app.appendChild(rw);
+  }
+
+  const h = el("h2", null, "Xem lại bài đã làm"); h.style.fontSize = "18px"; h.style.margin = "22px 0 4px";
+  app.appendChild(h);
+  const filters = el("div","filters");
+  const listWrap = el("div");
+  [["all","Tất cả"],["wrong","Chỉ câu sai"],["right","Chỉ câu đúng"]].forEach(([f,label],i)=>{
+    const b = el("button", i===0 ? "on" : "", label);
+    b.addEventListener("click", ()=>{
+      [...filters.children].forEach(x=>x.classList.remove("on")); b.classList.add("on");
+      listWrap.textContent = ""; listWrap.appendChild(reviewList(attempt.answers, f));
+    });
+    filters.appendChild(b);
+  });
+  app.appendChild(filters);
+  listWrap.appendChild(reviewList(attempt.answers, "all"));
+  app.appendChild(listWrap);
+}
+
+/* ---------- lịch sử bài đã làm ---------- */
+function showHistory(){
+  app.textContent = "";
+  const back = el("button","iconbtn","← Trang chủ"); back.addEventListener("click", showHome);
+  app.appendChild(back);
+  const h = el("h2", null, "Bài đã làm"); h.style.fontSize = "20px"; app.appendChild(h);
+  if(!history.length){
+    app.appendChild(el("p","muted","Chưa có lượt chơi nào được lưu trên trình duyệt này. Chơi xong một bộ câu hỏi, kết quả sẽ nằm ở đây kể cả khi đóng trang mở lại."));
+  }
+  history.forEach(attempt=>{
+    const b = el("button","hist-item");
+    const pct = attempt.total ? Math.round(attempt.correct/attempt.total*100) : 0;
+    b.appendChild(el("div","t", attempt.title + " · " + attempt.score + " điểm"));
+    b.firstChild.style.cssText = "font-weight:800;font-size:16px";
+    b.appendChild(el("div","d", fmtTime(attempt.ts) + " · Đúng " + attempt.correct + "/" + attempt.total + " (" + pct + "%) · 🔥" + attempt.bestStreak));
+    b.lastChild.style.cssText = "color:var(--muted);font-size:14px;margin-top:3px";
+    b.addEventListener("click", ()=>showResult(attempt));
+    app.appendChild(b);
+  });
+  if(history.length || wrongRefs.length){
+    const del = el("button","danger","Xóa dữ liệu đã lưu (lịch sử + câu sai + điểm cao)");
+    del.addEventListener("click", ()=>{
+      if(confirm("Xóa toàn bộ lịch sử bài làm, câu sai và điểm cao đã lưu trên trình duyệt này?")){
+        history = []; wrongRefs = []; best = {}; saveAll(); showHistory();
+      }
+    });
+    app.appendChild(del);
+  }
+}
+
+/* ---------- học đáp án ---------- */
+let study = null;
+function showStudyMenu(){
+  app.textContent = "";
+  const back = el("button","iconbtn","← Trang chủ"); back.addEventListener("click", showHome);
+  app.appendChild(back);
+  const h = el("h2", null, "Học đáp án"); h.style.fontSize = "20px"; app.appendChild(h);
+  app.appendChild(el("p","muted","Xem từng câu theo thứ tự gốc, đáp án đúng tô xanh. Bật \"Ẩn đáp án\" để tự đoán trước rồi bấm hiện, kiểu flashcard."));
+  SETS.forEach(s=>{
+    const b = el("button","setbtn");
+    b.appendChild(el("div","t",s.title)); b.appendChild(el("div","d",s.desc));
+    b.addEventListener("click", ()=>startStudy(s.id));
+    app.appendChild(b);
+  });
+}
+function startStudy(setId){
+  let pool = [];
+  if(setId === "all") Object.keys(DATA).forEach(set => DATA[set].questions.forEach(q => pool.push({set, q})));
+  else DATA[setId].questions.forEach(q => pool.push({set:setId, q}));
+  study = {setId, pool, idx:0, hide:false, revealed:true};
+  renderStudy();
+}
+function renderStudy(){
+  const {pool, idx} = study;
+  const item = pool[idx], q = item.q;
+  app.textContent = "";
+  const back = el("button","iconbtn","← Chọn bộ khác"); back.addEventListener("click", showStudyMenu);
+  app.appendChild(back);
+  const meta = el("div","meta"); meta.style.marginTop = "12px";
+  meta.appendChild(el("span","pill", setTitle(study.setId) + " · Câu " + (idx+1) + "/" + pool.length));
+  const sw = el("label","switch");
+  const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = study.hide;
+  cb.addEventListener("change", ()=>{ study.hide = cb.checked; study.revealed = !cb.checked; renderStudy(); });
+  sw.append(cb, document.createTextNode("Ẩn đáp án")); meta.appendChild(sw);
+  app.appendChild(meta);
+  const prog = el("div","progress"); const bar = el("div"); bar.style.width = ((idx+1)/pool.length*100) + "%";
+  prog.appendChild(bar); app.appendChild(prog);
+
+  const card = el("div","card");
+  card.appendChild(el("div","muted", DATA[item.set].title + " · Câu gốc số " + q.n));
+  card.appendChild(el("div","qtext", q.q));
+  q.options.forEach((opt, i)=>{
+    const b = el("button","ans");
+    b.appendChild(el("span","letter", LETTERS[i]));
+    b.appendChild(document.createTextNode(opt));
+    if(study.revealed && i === q.answer){ b.classList.add("correct"); b.appendChild(document.createTextNode(" ✓")); }
+    b.disabled = true;
+    card.appendChild(b);
+  });
+  if(study.hide && !study.revealed){
+    const show = el("button","bigbtn","Xem đáp án");
+    show.addEventListener("click", ()=>{ study.revealed = true; sndFlip(); renderStudy(); });
+    card.appendChild(show);
+  }
+  app.appendChild(card);
+
+  const nav = el("div","navrow");
+  const prev = el("button","bigbtn secondary","← Câu trước");
+  prev.disabled = idx === 0; if(idx===0) prev.style.opacity = .45;
+  prev.addEventListener("click", ()=>{ study.idx--; study.revealed = !study.hide; renderStudy(); window.scrollTo({top:0}); });
+  const jump = document.createElement("input");
+  jump.className = "jump"; jump.type = "number"; jump.min = 1; jump.max = pool.length; jump.placeholder = "Câu…";
+  jump.addEventListener("change", ()=>{
+    const v = parseInt(jump.value, 10);
+    if(v >= 1 && v <= pool.length){ study.idx = v - 1; study.revealed = !study.hide; renderStudy(); window.scrollTo({top:0}); }
+  });
+  const next = el("button","bigbtn","Câu sau →");
+  next.disabled = idx === pool.length - 1; if(idx===pool.length-1) next.style.opacity = .45;
+  next.addEventListener("click", ()=>{ study.idx++; study.revealed = !study.hide; renderStudy(); window.scrollTo({top:0}); });
+  nav.append(prev, jump, next);
+  app.appendChild(nav);
+
+  const grid = el("div","numgrid");
+  pool.forEach((_, i)=>{
+    const b = el("button", i===idx ? "cur" : "", String(i+1));
+    b.addEventListener("click", ()=>{ study.idx = i; study.revealed = !study.hide; renderStudy(); window.scrollTo({top:0}); });
+    grid.appendChild(b);
+  });
+  app.appendChild(grid);
+}
+
+/* ---------- bảng đại hội ---------- */
+function showDaiHoi(){
+  app.textContent = "";
+  const back = el("button","iconbtn","← Trang chủ"); back.addEventListener("click", showHome);
+  app.appendChild(back);
+  const h = el("h2", null, "Những nội dung nổi bật qua các kỳ Đại hội của Đảng");
+  h.style.fontSize = "20px"; app.appendChild(h);
+  DAIHOI.slice(1).forEach(row=>{
+    const card = el("div","dh-card");
+    card.appendChild(el("div","dh-head", "Đại hội " + row[1].replace(/\n/g," ")));
+    card.appendChild(el("div","dh-time", row[0]));
+    card.appendChild(el("div","dh-body", row[2]));
+    app.appendChild(card);
+  });
+}
+
+showHome();
+</script>
+</body>
+</html>
